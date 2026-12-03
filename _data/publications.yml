@@ -1,5 +1,6 @@
 # Lab members' names (from _data/members.yml) are highlighted automatically.
 # links: paper (official publisher / ACL Anthology page), arxiv, code, project — shown as buttons in that order
+# presented: optional list of non-archival venues (e.g. workshops), each shown as-is on its own line
 # slug: optional anchor id (default: slugified title), so news can link to /publications/#<slug>
 - category: Preprint
   id: preprint
@@ -9,7 +10,9 @@
       title: "JET: Just-Enough Exploration Tuning for Efficient Tool-Calling Agents in Repository-Level Question Answering"
       authors: Yoonho Choi, Taehyeon Han, Seonghyeon Lee
       venue: arXiv 2026
-      venue_detail: "arXiv preprint arXiv:2611.22539 · Accepted to the Workshop on Agentic Software Engineering at AAAI-27 (non-archival)"
+      venue_detail: "arXiv preprint arXiv:2611.22539"
+      presented:
+        - "Workshop on Agentic Software Engineering at AAAI-27 (non-archival)"
       links:
         arxiv: https://arxiv.org/abs/2611.22539
 

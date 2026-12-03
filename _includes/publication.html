@@ -10,6 +10,7 @@
     <p class="pub-title">{{ include.pub.title }}</p>
     <p class="pub-authors">{{ authors }}{% if include.pub.note %} <span class="pub-note">({{ include.pub.note }})</span>{% endif %}</p>
     {% if include.pub.venue_detail %}<p class="pub-detail">{{ include.pub.venue_detail }}</p>{% endif %}
+    {% for p in include.pub.presented %}<p class="pub-presented">{{ p }}</p>{% endfor %}
     {% if include.pub.links %}
     <p class="pub-links">
       {% assign L = include.pub.links %}
