@@ -9,7 +9,7 @@
       title: "JET: Just-Enough Exploration Tuning for Efficient Tool-Calling Agents in Repository-Level Question Answering"
       authors: Yoonho Choi, Taehyeon Han, Seonghyeon Lee
       venue: arXiv 2026
-      venue_detail: "arXiv preprint arXiv:2611.22539"
+      venue_detail: "arXiv preprint arXiv:2611.22539 · Accepted to the Workshop on Agentic Software Engineering at AAAI-27 (non-archival)"
       links:
         arxiv: https://arxiv.org/abs/2611.22539
 
