@@ -1,0 +1,113 @@
+<script>
+  // Tabs mode for pages with `tabs: true`: every toc section (an h2 with that id plus everything up to
+  // the next one) becomes a tab panel. The URL hash picks the tab, so /join/#apply-other and in-page
+  // links such as #interview-preparation open the right panel. Without JS the page stays one long read.
+  (function () {
+    var prose = document.querySelector("[data-tabs]");
+    var nav = document.querySelector(".page-tabs");
+    if (!prose || !nav) return;
+    var tabs = Array.prototype.slice.call(nav.querySelectorAll("a"));
+    var heads = tabs.map(function (a) { return document.getElementById(a.hash.slice(1)); });
+    if (heads.some(function (h) { return !h || h.parentNode !== prose; })) return;
+
+    // Wrap each section into a panel.
+    var panels = heads.map(function (h, i) {
+      var panel = document.createElement("section");
+      panel.className = "tab-panel";
+      panel.id = "panel-" + h.id;
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", "tab-" + h.id);
+      prose.insertBefore(panel, h);
+      var node = h;
+      while (node && (node === h || heads.indexOf(node) < 0)) {
+        var next = node.nextSibling;
+        panel.appendChild(node);
+        node = next;
+      }
+      return panel;
+    });
+
+    // Previous / next links at the end of each panel, so the sections can be read like slides.
+    panels.forEach(function (panel, i) {
+      var pager = document.createElement("nav");
+      pager.className = "tab-pager";
+      pager.setAttribute("aria-label", "Section navigation");
+      [[i - 1, "Previous", "prev"], [i + 1, "Next", "next"]].forEach(function (p) {
+        var t = tabs[p[0]];
+        if (!t) { pager.appendChild(document.createElement("span")); return; }
+        var a = document.createElement("a");
+        a.href = t.hash;
+        a.className = "tab-pager-" + p[2];
+        var label = document.createElement("span"), title = document.createElement("span");
+        label.className = "tab-pager-label";
+        label.textContent = p[1];
+        title.className = "tab-pager-title";
+        title.textContent = (t.querySelector(".tab-title") || t).textContent;
+        a.appendChild(label);
+        a.appendChild(title);
+        pager.appendChild(a);
+      });
+      panel.appendChild(pager);
+    });
+
+    nav.hidden = false;
+    nav.setAttribute("role", "tablist");
+    prose.insertBefore(nav, panels[0]);
+    prose.classList.add("is-tabbed");
+    tabs.forEach(function (a, i) {
+      a.id = "tab-" + heads[i].id;
+      a.setAttribute("role", "tab");
+      a.setAttribute("aria-controls", panels[i].id);
+    });
+
+    function show(i, focus) {
+      tabs.forEach(function (a, k) {
+        a.setAttribute("aria-selected", k === i ? "true" : "false");
+        a.tabIndex = k === i ? 0 : -1;
+        panels[k].hidden = k !== i;
+      });
+      // on narrow screens the tab bar scrolls sideways: keep the selected tab in view
+      var t = tabs[i];
+      if (t.offsetLeft < nav.scrollLeft || t.offsetLeft + t.offsetWidth > nav.scrollLeft + nav.clientWidth) {
+        nav.scrollLeft = t.offsetLeft - 8;
+      }
+      if (focus) tabs[i].focus();
+    }
+    // After switching from far down the page (e.g. a "Next" link), go back to the start of the panel.
+    function bringTabsIntoView(i) {
+      var header = document.querySelector(".site-header");
+      var offset = (header ? header.offsetHeight : 0) + nav.offsetHeight + 16; // sticky header + sticky tab bar
+      var top = panels[i].getBoundingClientRect().top;
+      if (top < offset || top > window.innerHeight * 0.6) {
+        window.scrollTo({ top: window.scrollY + top - offset });
+      }
+    }
+    // Open the panel that holds the hash target (a tab id, or any id inside a panel).
+    function fromHash(scroll) {
+      var id = location.hash.slice(1);
+      try { id = decodeURIComponent(id); } catch (err) { id = ""; } // a malformed hash opens the first tab
+      var el = id && document.getElementById(id);
+      var i = el ? panels.findIndex(function (p) { return p.contains(el); }) : -1;
+      show(i < 0 ? 0 : i);
+      if (scroll && i >= 0) {
+        if (heads[i] === el) bringTabsIntoView(i);
+        else el.scrollIntoView();
+      }
+    }
+
+    tabs.forEach(function (a, i) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        history.replaceState(null, "", a.hash);
+        show(i);
+        bringTabsIntoView(i);
+      });
+      a.addEventListener("keydown", function (e) {
+        var k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (k) { e.preventDefault(); var j = (i + k + tabs.length) % tabs.length; history.replaceState(null, "", tabs[j].hash); show(j, true); }
+      });
+    });
+    window.addEventListener("hashchange", function () { fromHash(true); });
+    fromHash(location.hash !== "");
+  })();
+</script>

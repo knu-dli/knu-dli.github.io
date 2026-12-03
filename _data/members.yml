@@ -1,6 +1,7 @@
 # Each group renders as a section on the Members page.
 # links (optional, shown as buttons in this order): scholar, dblp, semantic_scholar, acl, openreview, orcid, github, linkedin
 # profile: link to a personal page under people/ (faculty)
+# badge: optional short label shown next to the name (e.g. Lab Leader).
 # photo: put the image in assets/img/members/ and give its file name. Without a photo, initials are shown.
 - group: Faculty
   members:
@@ -32,6 +33,7 @@
   members:
     - name: Taehyeon Han
       role: M.S. & Ph.D. Integrated Student
+      badge: Lab Leader
       interests: LLM Agents, Code Language Models
       email: gksxogus1946{at}knu.ac.kr
       photo: taehyeon-han.jpg

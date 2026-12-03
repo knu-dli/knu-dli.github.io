@@ -28,7 +28,7 @@ lead: The weekly 1:1 meeting is where we check progress and give feedback that m
   </div>
 </div>
 
-The weekly meeting covers everything you are working on: paper reading, seminar preparation, and experiments. You do not have to wait for it, though; if something needs discussion, ask for an additional meeting at any time.
+The weekly meeting covers everything you are working on: paper reading, seminar preparation, and experiments. You do not have to wait for it, though. If something needs discussion, ask for an additional meeting at any time.
 
 ## Before the Meeting {#before-the-meeting}
 

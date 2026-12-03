@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The slot machine mascot from the home page, simplified for small sizes. -->
+  <g stroke="#1d1d1f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M58 44V31" fill="none"/>
+    <circle cx="58" cy="27.5" r="4" fill="#f8c94a" stroke-width="2.5"/>
+    <path d="M12 38V22C12 12.5 18.5 6.5 28 6.5H32C41.5 6.5 48 12.5 48 22V38" fill="#35b28b"/>
+    <circle cx="23.5" cy="21" r="6" fill="#ffffff" stroke-width="2.5"/>
+    <circle cx="36.5" cy="21" r="6" fill="#ffffff" stroke-width="2.5"/>
+    <rect x="4" y="33" width="52" height="27" rx="6" fill="#ef4d4b"/>
+    <rect x="9" y="38" width="42" height="17" rx="2.5" fill="#f4eedf" stroke-width="2.5"/>
+    <path d="M23 38v17M37 38v17" stroke-width="2.5"/>
+  </g>
+  <g fill="#1d1d1f">
+    <circle cx="25" cy="22" r="3"/><circle cx="38" cy="22" r="3"/>
+    <path fill-rule="evenodd" d="M12.5 41.5h4a5 5 0 0 1 0 10h-4zM15.3 44.1v4.8h1.2a2.4 2.4 0 0 0 0-4.8z"/>
+    <path d="M27.5 41.5h2.9v7.4h4.3v2.6h-7.2z"/>
+    <rect x="42.5" y="41.5" width="3" height="10"/>
+  </g>
+</svg>
