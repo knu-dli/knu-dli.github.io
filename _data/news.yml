@@ -2,72 +2,73 @@
 # Quote text (it may contain colons and HTML).
 # post: optional; the file name (without .md) of a post in _news/. The news item then links to that post.
 # link: optional; used when there is no post, e.g. /publications/#<slug> for a paper. link_label sets the link text (default "See details").
-# icon: one emoji, e.g. 🎉 paper accepted · 🚀 project/funding · 📝 reviewing & service · ☁️ resources · 🏆 award · 👋 new member · 🎓 graduation · 🎤 invited talk
+# icon: an icon name (see _includes/icon.html): paper (paper accepted) · project (project/funding) · service (reviewing & service)
+#   · resources · award · member (new member) · graduation · talk (invited talk) · publications
 - date: 2026-12-03
-  icon: 🎉
+  icon: paper
   link: /publications/#jet-arxiv2026
   link_label: View paper
   text: "Our paper <em>JET: Just-Enough Exploration Tuning for Efficient Tool-Calling Agents in Repository-Level Question Answering</em> has been accepted to the Workshop on Agentic Software Engineering at AAAI 2027."
 - date: 2026-11-13
-  icon: 🎉
+  icon: paper
   link: /publications/#timely-response-eacl2027
   link_label: View paper
   text: "Our paper <em>From What to Respond to When to Respond: Timely Response Generation for Open-domain Dialog Agents</em> has been accepted to Findings of EACL 2027."
 - date: 2026-10-17
-  icon: 🏆
+  icon: award
   post: arr-2026-may-outstanding-reviewer
-  text: "<a href='/people/seonghyeon-lee/'>Prof. Seonghyeon Lee</a> has been selected as an <em>Outstanding Reviewer</em> for EMNLP 2026 (ACL Rolling Review May 2026 cycle), one of only 231 out of 10,636 reviewers (2.17%)."
+  text: "Prof. Seonghyeon Lee has been selected as an <em>Outstanding Reviewer</em> for EMNLP 2026 (ACL Rolling Review May 2026 cycle), one of only 231 out of 10,636 reviewers (2.17%)."
 - date: 2026-10-01
-  icon: 📝
+  icon: service
   text: "Prof. Seonghyeon Lee has been invited to serve as a senior program committee member for AAAI-27."
 - date: 2026-09-01
-  icon: 🚀
+  icon: project
   text: "A new government-funded project, <em>Development of Automation and Knowledge Accumulation Technology for Industrial Data-Driven Physics-Informed Neural Networks</em>, has started (PI: Prof. Suyeon Kim)."
 - date: 2026-08-01
-  icon: 🎉
+  icon: paper
   link: /publications/#layer-wise-target-propagation-emnlp2026
   link_label: View paper
   text: "Our paper <em>Layer-wise Target Propagation: Efficient Component Attribution through Target Centric Propagation</em> has been accepted to the EMNLP 2026 main conference."
 - date: 2026-03-01
-  icon: 👋
+  icon: member
   text: "Prof. Suyeon Kim has joined our lab. Welcome!"
 - date: 2025-11-01
-  icon: 📝
+  icon: service
   text: "Prof. Seonghyeon Lee has been invited as a reviewer for <em>ACM Transactions on Software Engineering and Methodology</em> (TOSEM, Q1)."
 - date: 2025-10-01
-  icon: 📝
+  icon: service
   text: "Prof. Seonghyeon Lee has been invited as an area chair for the ACL Rolling Review October 2025 cycle."
 - date: 2025-08-01
-  icon: 🎉
+  icon: paper
   link: /publications/#algorithmic-diversity-emnlp2025
   link_label: View paper
   text: "Our paper <em>How Diversely Can Language Models Solve Problems? Exploring the Algorithmic Diversity of Model-Generated Code</em> has been accepted to Findings of EMNLP 2025."
 - date: 2025-08-01
-  icon: 📝
+  icon: service
   text: "Prof. Seonghyeon Lee has been selected as a program committee member for AAAI-26."
 - date: 2025-08-01
-  icon: 🎉
+  icon: paper
   link: /publications/#journal
   link_label: View journal papers
   text: "One paper has been accepted to <em>IEICE Transactions on Information and Systems</em>."
 - date: 2025-05-01
-  icon: 🎉
+  icon: paper
   link: /publications/#verbosity-aware-rationale-reduction-acl2025
   link_label: View paper
   text: "Our paper <em>Verbosity-Aware Rationale Reduction: Sentence-Level Rationale Reduction for Efficient and Effective Reasoning</em> has been accepted to Findings of ACL 2025."
 - date: 2025-05-01
-  icon: ☁️
+  icon: resources
   text: "Our lab has joined the Google Research Credits Program (May 2025 – May 2026)."
 - date: 2025-03-01
-  icon: 🚀
+  icon: project
   text: "Our project on <em>Code-Expert Language Models and Coding Agents for AI-Assisted Software Development</em> (PI: Prof. Seonghyeon Lee) has been selected for a National Research Foundation of Korea (NRF) grant funded by the Korean government (MSIT), with an acceptance rate of 9.5% (Mar. 2025 – Feb. 2030)."
 - date: 2024-06-17
-  icon: 🎤
+  icon: talk
   post: dgist-eecs-seminar-2024
   text: "Seonghyeon Lee gave an invited talk, <em>Research Trends in Evaluating Generative Language Models</em>, at the DGIST EECS Invited Seminar."
 - date: 2024-01-01
   label: "2024"
-  icon: 📚
+  icon: publications
   link: /publications/#conference
   link_label: View publications
   text: "We published three international conference papers in 2024, at EMNLP, NAACL, and COLING."

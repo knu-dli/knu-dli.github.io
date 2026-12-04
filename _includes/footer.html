@@ -1,13 +1,24 @@
 <footer class="site-footer">
   <div class="container footer-inner">
-    <div>
-      <strong>{{ site.title }}</strong>
-      <p>{{ site.affiliation }}</p>
+    {% comment %}KNU logo: the official symbol and KNU wordmark (assets/img/knu-logo.png), with the English name as text.{% endcomment %}
+    {% assign knu_logo = site.static_files | where: "path", "/assets/img/knu-logo.svg" | first %}
+    {% unless knu_logo %}{% assign knu_logo = site.static_files | where: "path", "/assets/img/knu-logo.png" | first %}{% endunless %}
+    <div class="footer-brand">
+      {% if knu_logo %}<a class="footer-logo" href="https://www.knu.ac.kr/"><img src="{{ knu_logo.path | relative_url }}" alt="" height="36"><span class="footer-logo-name"><b>Kyungpook</b>National University</span></a>{% endif %}
+      <div>
+        <strong>{{ site.title }}</strong>
+        <p>{{ site.affiliation }}</p>
+      </div>
     </div>
     <div class="footer-links">
       <a href="https://cse.knu.ac.kr/">School of CSE</a>
       <a href="https://www.knu.ac.kr/">Kyungpook National University</a>
       {% if site.github_org %}<a href="{{ site.github_org }}">GitHub</a>{% endif %}
+    </div>
+    {% comment %}The date is the build time, so it changes every time GitHub Pages rebuilds the site.{% endcomment %}
+    <div class="footer-meta">
+      <p>Last updated <time datetime="{{ site.time | date: '%Y-%m-%d' }}">{{ site.time | date: '%B %-d, %Y' }}</time></p>
+      <p>Designed and built by <span>Yoonho Choi</span>, <span>Hwanhui Choi</span> and <span>Taehyeon Han</span></p>
     </div>
   </div>
 </footer>

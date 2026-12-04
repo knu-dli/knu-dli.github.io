@@ -1,0 +1,437 @@
+{% comment %}
+  Home hero mascot: a slot machine (a multi-armed bandit) with a language model's face.
+  Its speech bubble "types" while the reels spin. Pressing it pulls the lever, and the first three pulls land on D L I, K N U and L L M in that order
+  with a "ba-bam" (bounce, letter pop, confetti). Results are announced to screen readers only.
+  The drawing is inline SVG so the reels can spin. The script is at the bottom.
+  Outfits: all year it wears a graduation cap tilted to one side. The script swaps it by date:
+  - December adds "is-xmas": the santa hat, plus everything with class "xmas" (gift sack, lights, snow, presents).
+  - The month of Seollal or Chuseok adds "is-hanbok": a gat with bead strings, plus everything with class "hanbok"
+    (full moon, lucky clouds, saekdong stripes, norigae, songpyeon, lucky pouch, falling petals).
+    Those holidays follow the lunar calendar, so their months are listed in the script. Add the next years there before they run out.
+  Preview any of them with ?mascot=default, ?mascot=xmas or ?mascot=hanbok in the address.
+{% endcomment %}
+<figure class="hero-visual hero-slot">
+  <button type="button" class="slot-machine" aria-label="Slot machine mascot. Press to spin the reels.">
+    <svg viewBox="0 0 512 500" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="slot-clip"><path d="M110 272Q256 240 402 272V388Q256 420 110 388Z"/></clipPath>
+        <clipPath id="slot-head"><path d="M146 252V164C146 128 172 102 208 102H304C340 102 366 128 366 164V252Z"/></clipPath>
+        <clipPath id="slot-box"><rect x="92" y="244" width="328" height="172" rx="20"/></clipPath>
+        <linearGradient id="slot-shade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1d1d1f" stop-opacity="0.22"/>
+          <stop offset="0.28" stop-color="#1d1d1f" stop-opacity="0"/>
+          <stop offset="0.72" stop-color="#1d1d1f" stop-opacity="0"/>
+          <stop offset="1" stop-color="#1d1d1f" stop-opacity="0.22"/>
+        </linearGradient>
+      </defs>
+
+      <g stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <!-- rays: flash on a win -->
+        <g class="slot-rays" stroke="#f8c94a">
+          <path d="M442 10v12"/><path d="M406 18l7 11"/><path d="M478 18l-7 11"/><path d="M500 44l-10 5"/>
+        </g>
+
+        <!-- hanbok: a full moon behind the head and lucky clouds around it -->
+        <g class="hanbok">
+          <circle cx="118" cy="122" r="74" fill="#fdf1c7" stroke="none"/>
+          <circle cx="118" cy="122" r="60" fill="#fbe39a" stroke="none"/>
+          <g class="slot-cloud"><g transform="translate(4 52)"><path d="M4 18C-2 18-2 8 6 8C6 0 18-2 22 4C26-2 38 0 38 8C46 8 46 18 40 18Z" fill="#eef3fb" stroke="#b9cbe6" stroke-width="3.5"/><path d="M15 14c0-5 7-5 7 0" fill="none" stroke="#b9cbe6" stroke-width="3"/></g></g>
+          <g class="slot-cloud"><g transform="translate(448 128)"><path d="M4 18C-2 18-2 8 6 8C6 0 18-2 22 4C26-2 38 0 38 8C46 8 46 18 40 18Z" fill="#eef3fb" stroke="#b9cbe6" stroke-width="3.5"/><path d="M15 14c0-5 7-5 7 0" fill="none" stroke="#b9cbe6" stroke-width="3"/></g></g>
+          <g class="slot-cloud"><g transform="translate(454 372)"><path d="M4 18C-2 18-2 8 6 8C6 0 18-2 22 4C26-2 38 0 38 8C46 8 46 18 40 18Z" fill="#eef3fb" stroke="#b9cbe6" stroke-width="3.5"/><path d="M15 14c0-5 7-5 7 0" fill="none" stroke="#b9cbe6" stroke-width="3"/></g></g>
+        </g>
+
+        <!-- xmas: santa's sack on its back, mostly hidden behind the head -->
+        <g class="xmas">
+          <path d="M112 244C92 214 96 162 120 140C126 134 128 130 130 124H152C158 132 170 140 180 152V244Z" fill="#b52a35"/>
+          <path d="M112 244C100 226 98 204 100 186C106 210 116 228 134 240Z" fill="#8f1f2a" stroke="none"/>
+          <path d="M108 172C111 160 117 151 125 145" stroke="#ffffff" stroke-opacity="0.4" fill="none"/>
+          <path d="M128 126L118 104L134 112L142 98L150 112L162 106L154 126Z" fill="#b52a35"/>
+          <path d="M126 124H156" stroke-width="12"/>
+          <path d="M126 124H156" stroke="#f8c94a" stroke-width="6"/>
+        </g>
+
+        <!-- head -->
+        <path d="M146 252V164C146 128 172 102 208 102H304C340 102 366 128 366 164V252" fill="#35b28b" stroke="none"/>
+        <g clip-path="url(#slot-head)" stroke="none">
+          <path d="M330 96C352 118 340 200 340 260H380V96Z" fill="#2a9474"/>
+        </g>
+        <path d="M146 252V164C146 128 172 102 208 102H304C340 102 366 128 366 164V252" fill="none"/>
+        <path d="M168 176C168 156 174 144 186 136" stroke="#ffffff" stroke-opacity="0.6" fill="none"/>
+
+        <path class="xmas" d="M140 126C152 134 158 148 162 168L168 246" fill="none" stroke-width="11"/>
+        <path class="xmas" d="M140 126C152 134 158 148 162 168L168 246" fill="none" stroke="#f8c94a" stroke-width="5"/>
+
+        <!-- graduation cap (all year), worn cocked: pushed to the left side of the head and tipped down that way.
+             The tassel hangs straight down from the board's left corner. -->
+        <g class="slot-cap">
+          <g transform="translate(-34 0) rotate(-18 256 104) translate(0 -4)">
+            <path d="M186 84H326V132C300 140 212 126 186 112Z" fill="#2f2f33"/>
+            <path d="M132 78L256 106L380 78V88L256 116L132 88Z" fill="#1d1d1f"/>
+            <path d="M256 50L380 78L256 106L132 78Z" fill="#3d3d44"/>
+            <path d="M198 66L240 57" stroke="#ffffff" stroke-opacity="0.35" fill="none"/>
+            <path d="M252 79Q196 84 136 79" fill="none" stroke-width="9"/>
+            <path d="M252 79Q196 84 136 79" fill="none" stroke="#f8c94a" stroke-width="4"/>
+            <circle cx="256" cy="78" r="8" fill="#f8c94a" stroke-width="4"/>
+          </g>
+          <g class="slot-tassel">
+            <path d="M95 114V158" stroke-width="9"/>
+            <path d="M95 114V158" stroke="#f8c94a" stroke-width="4"/>
+            <path d="M86 158H104L108 188H82Z" fill="#f8c94a" stroke-width="5"/>
+            <path d="M91 168V182M99 168V182" stroke="#dba62c" stroke-width="3"/>
+          </g>
+        </g>
+
+        <!-- santa hat (December only) -->
+        <g class="slot-hat">
+          <path d="M172 110C176 62 216 30 268 26C318 22 358 46 382 84L356 98C344 82 330 72 316 70C328 84 338 98 342 110Z" fill="#ef4d4b"/>
+          <path d="M296 40C324 44 350 60 368 82" stroke="#ffffff" stroke-opacity="0.45" fill="none"/>
+          <path d="M268 30C300 34 326 52 340 72L356 98C344 82 330 72 316 70C328 84 338 98 342 110H300C300 80 290 50 268 30Z" fill="#c93a39" stroke="none"/>
+          <path d="M172 110C176 62 216 30 268 26C318 22 358 46 382 84L356 98C344 82 330 72 316 70C328 84 338 98 342 110" fill="none"/>
+          <rect x="152" y="96" width="208" height="30" rx="15" fill="#ffffff"/>
+          <path d="M168 120H344" stroke="#e4e0d8" stroke-width="5" stroke-linecap="round"/>
+          <rect x="152" y="96" width="208" height="30" rx="15" fill="none"/>
+          <circle cx="376" cy="96" r="18" fill="#ffffff"/>
+          <path d="M366 104C372 110 384 110 390 102" stroke="#e4e0d8" stroke-width="5" fill="none"/>
+          <circle cx="376" cy="96" r="18" fill="none"/>
+          <ellipse cx="166" cy="98" rx="14" ry="7" transform="rotate(-28 166 98)" fill="#2a9474" stroke-width="4"/>
+          <ellipse cx="190" cy="96" rx="14" ry="7" transform="rotate(24 190 96)" fill="#2a9474" stroke-width="4"/>
+          <circle cx="174" cy="106" r="5.5" fill="#ef4d4b" stroke-width="3.5"/><circle cx="185" cy="108" r="5.5" fill="#ef4d4b" stroke-width="3.5"/>
+        </g>
+
+        <!-- speech bubble: the model "typing" while the reels spin. When the machine is idle the bigger
+             bubble (.slot-say, HTML below) shows here instead, switching between "Welcome to DLI!" and
+             "Press the bandit machine!". -->
+        <g class="slot-bubble">
+          <path d="M424 80L398 104L412 78" fill="#f8c94a"/>
+          <rect x="404" y="34" width="76" height="48" rx="17" fill="#f8c94a"/>
+          <g class="slot-dots" fill="#1d1d1f" stroke="none">
+            <circle cx="426" cy="58" r="5.5"/><circle cx="442" cy="58" r="5.5"/><circle cx="458" cy="58" r="5.5"/>
+          </g>
+        </g>
+
+        <!-- gat (Seollal and Chuseok): the see-through black horsehair hat, with bead strings down the sides of the head -->
+        <g class="slot-gat">
+          <ellipse cx="256" cy="102" rx="152" ry="17" fill="#1d1d1f" fill-opacity="0.72" stroke-width="5"/>
+          <path d="M210 100L216 50C216 42 228 38 256 38S296 42 296 50L302 100Z" fill="#1d1d1f" fill-opacity="0.85" stroke-width="5"/>
+          <path d="M208 86H304" stroke="#6b6760" stroke-width="5"/>
+          <path d="M236 52C232 66 230 80 230 92" stroke="#ffffff" stroke-opacity="0.3" fill="none"/>
+          <path d="M136 98C180 104 230 106 256 106" stroke="#ffffff" stroke-opacity="0.25" fill="none"/>
+          <g fill="#c93a39" stroke-width="2.5">
+            <circle cx="159.0" cy="114" r="4.5"/><circle cx="158.1" cy="129" r="4.5"/><circle cx="157.2" cy="144" r="4.5"/><circle cx="156.4" cy="158" r="4.5"/><circle cx="155.5" cy="173" r="4.5"/><circle cx="154.6" cy="188" r="4.5"/><circle cx="153.8" cy="202" r="4.5"/><circle cx="152.9" cy="217" r="4.5"/><circle cx="152.0" cy="232" r="4.5"/>
+            <circle cx="353.0" cy="114" r="4.5"/><circle cx="353.9" cy="129" r="4.5"/><circle cx="354.8" cy="144" r="4.5"/><circle cx="355.6" cy="158" r="4.5"/><circle cx="356.5" cy="173" r="4.5"/><circle cx="357.4" cy="188" r="4.5"/><circle cx="358.2" cy="202" r="4.5"/><circle cx="359.1" cy="217" r="4.5"/><circle cx="360.0" cy="232" r="4.5"/>
+          </g>
+        </g>
+
+        <!-- face -->
+        <g class="slot-eye">
+          <ellipse cx="218" cy="182" rx="31" ry="35" fill="#ffffff" stroke-width="5.5"/>
+          <g class="slot-pupil" stroke="none"><ellipse cx="226" cy="187" rx="15.5" ry="19" fill="#1d1d1f"/><circle cx="231" cy="179" r="5.5" fill="#ffffff"/></g>
+        </g>
+        <g class="slot-eye">
+          <ellipse cx="294" cy="182" rx="31" ry="35" fill="#ffffff" stroke-width="5.5"/>
+          <g class="slot-pupil" stroke="none"><ellipse cx="302" cy="187" rx="15.5" ry="19" fill="#1d1d1f"/><circle cx="307" cy="179" r="5.5" fill="#ffffff"/></g>
+        </g>
+        <!-- eyebrows: raised on a win -->
+        <path class="slot-brows" d="M194 136C208 128 230 128 244 134M268 134C282 128 304 128 318 136" fill="none" stroke="#2b211d" stroke-width="9" stroke-linecap="round"/>
+
+        <!-- lever -->
+        <rect x="414" y="298" width="28" height="64" rx="8" fill="#f8c94a"/>
+        <path d="M432 302V358" stroke="#dba62c" stroke-width="8" stroke-linecap="butt"/>
+        <rect x="414" y="298" width="28" height="64" rx="8" fill="none"/>
+        <!-- "pull me" ping around the knob, shown until the first pull -->
+        <circle class="slot-ping" cx="428" cy="214" r="15" fill="none" stroke="#f8c94a" stroke-width="4"/>
+        <g class="slot-lever">
+          <path class="slot-lever-stick" d="M428 300V226"/>
+          <circle class="slot-lever-knob" cx="428" cy="214" r="15" fill="#f8c94a" stroke-width="5"/>
+        </g>
+
+        <!-- reel box -->
+        <rect x="92" y="244" width="328" height="172" rx="20" fill="#ef4d4b" stroke="none"/>
+        <g clip-path="url(#slot-box)" stroke="none" fill="#c93a39"><rect x="92" y="400" width="328" height="20"/><rect x="404" y="244" width="20" height="172"/></g>
+        <path d="M104 300V266C104 258 108 254 116 252" stroke="#ffffff" stroke-opacity="0.45" fill="none"/>
+        <rect x="92" y="244" width="328" height="172" rx="20" fill="none"/>
+        <!-- reel window: top and bottom bow out like the drum of a reel, the same shape as the lab mark -->
+        <path d="M110 272Q256 240 402 272V388Q256 420 110 388Z" fill="#f4eedf" stroke-width="5"/>
+        <path class="xmas" d="M93 262C93 250 100 244 112 244H150V250C144 256 138 252 132 257C126 262 118 256 110 262C104 266 95 267 93 262Z" fill="#ffffff" stroke-width="5"/>
+        <path class="xmas" d="M419 262C419 250 412 244 400 244H362V250C368 256 374 252 380 257C386 262 394 256 402 262C408 266 417 267 419 262Z" fill="#ffffff" stroke-width="5"/>
+      </g>
+
+      <!-- reels: each strip is filled and moved by the script -->
+      <g clip-path="url(#slot-clip)" class="slot-reels" fill="#1d1d1f" text-anchor="middle" dominant-baseline="central">
+        <g class="slot-strip"><text x="158.7" y="330">L</text></g>
+        <g class="slot-strip"><text x="256" y="330">L</text></g>
+        <g class="slot-strip"><text x="353.3" y="330">M</text></g>
+      </g>
+      <path d="M110 272Q256 240 402 272V388Q256 420 110 388Z" fill="url(#slot-shade)"/>
+      <g stroke="#1d1d1f" stroke-width="5" stroke-linecap="round">
+        <path d="M207.3 257.8V402.2M304.7 257.8V402.2"/>
+        <path d="M110 272Q256 240 402 272V388Q256 420 110 388Z" fill="none" stroke-linejoin="round"/>
+      </g>
+
+      <!-- base and coins -->
+      <g stroke="#1d1d1f" stroke-width="6" stroke-linejoin="round">
+        <g><rect x="72" y="444" width="368" height="40" rx="8" fill="#35b28b" stroke="none"/><rect x="75" y="468" width="362" height="13" rx="5" fill="#2a9474" stroke="none"/><rect x="72" y="444" width="368" height="40" rx="8" fill="none"/></g>
+        <g><rect x="108" y="416" width="296" height="28" fill="#35b28b" stroke="none"/><rect x="380" y="419" width="21" height="22" fill="#2a9474" stroke="none"/><rect x="108" y="416" width="296" height="28" fill="none"/></g>
+        <!-- hanbok: saekdong (rainbow) stripes on the base, like a hanbok sleeve -->
+        <g class="hanbok"><g stroke="none"><rect x="108" y="416.0" width="296" height="5.6" fill="#ef4d4b"/><rect x="108" y="421.6" width="296" height="5.6" fill="#f8c94a"/><rect x="108" y="427.2" width="296" height="5.6" fill="#35b28b"/><rect x="108" y="432.8" width="296" height="5.6" fill="#5b8fd6"/><rect x="108" y="438.4" width="296" height="5.6" fill="#f19bb5"/></g><rect x="108" y="416" width="296" height="28" fill="none"/></g>
+        <g class="slot-coin"><ellipse cx="160" cy="456" rx="22" ry="9" fill="#dba62c" stroke-width="5"/><ellipse cx="160" cy="451" rx="22" ry="9" fill="#f8c94a" stroke-width="5"/></g>
+        <g class="slot-coin"><ellipse cx="256" cy="456" rx="22" ry="9" fill="#dba62c" stroke-width="5"/><ellipse cx="256" cy="451" rx="22" ry="9" fill="#f8c94a" stroke-width="5"/></g>
+        <g class="slot-coin"><ellipse cx="352" cy="456" rx="22" ry="9" fill="#dba62c" stroke-width="5"/><ellipse cx="352" cy="451" rx="22" ry="9" fill="#f8c94a" stroke-width="5"/></g>
+        <!-- xmas: string lights, snow and presents -->
+        <g class="xmas">
+          <path d="M112 420Q184 438 256 420Q328 438 400 420" fill="none" stroke-width="3"/>
+          <ellipse class="slot-bulb" cx="148" cy="435" rx="5" ry="7" fill="#ef4d4b" stroke-width="2.5"/>
+          <ellipse class="slot-bulb" cx="184" cy="437" rx="5" ry="7" fill="#f8c94a" stroke-width="2.5"/>
+          <ellipse class="slot-bulb" cx="220" cy="435" rx="5" ry="7" fill="#35b28b" stroke-width="2.5"/>
+          <ellipse class="slot-bulb" cx="292" cy="435" rx="5" ry="7" fill="#8dbdc4" stroke-width="2.5"/>
+          <ellipse class="slot-bulb" cx="328" cy="437" rx="5" ry="7" fill="#ef4d4b" stroke-width="2.5"/>
+          <ellipse class="slot-bulb" cx="364" cy="435" rx="5" ry="7" fill="#f8c94a" stroke-width="2.5"/>
+          <path d="M72 452C72 446 76 442 84 442H108V448C102 452 96 449 90 452C84 455 76 456 72 452Z" fill="#ffffff" stroke-width="4"/>
+          <path d="M440 452C440 446 436 442 428 442H404V448C410 452 416 449 422 452C428 455 436 456 440 452Z" fill="#ffffff" stroke-width="4"/>
+          <rect x="448" y="440" width="44" height="44" rx="4" fill="#ef4d4b" stroke-width="5"/>
+          <path d="M470 440v44M448 462h44" stroke="#f8c94a" stroke-width="7" stroke-linecap="butt"/>
+          <rect x="448" y="440" width="44" height="44" rx="4" fill="none" stroke-width="5"/>
+          <path d="M470 440c-14-14-24-2-10 2M470 440c14-14 24-2 10 2" fill="#f8c94a" stroke-width="4"/>
+          <rect x="22" y="454" width="40" height="30" rx="4" fill="#35b28b" stroke-width="5"/>
+          <path d="M42 454v30" stroke="#ffffff" stroke-width="6" stroke-linecap="butt"/>
+          <rect x="22" y="454" width="40" height="30" rx="4" fill="none" stroke-width="5"/>
+          <path d="M42 454c-10-12-20-2-8 1M42 454c10-12 20-2 8 1" fill="#ffffff" stroke-width="4"/>
+        </g>
+        <!-- hanbok: a norigae (knot, jade pendant and tassel) hanging off the reel box, and songpyeon on a plate -->
+        <g class="hanbok">
+          <g class="slot-norigae">
+            <path d="M93 286C80 286 72 290 70 298" fill="none" stroke-width="3.5"/>
+            <g fill="#ef4d4b" stroke-width="3"><circle cx="70" cy="298" r="5.5"/><circle cx="78" cy="306" r="5.5"/><circle cx="70" cy="314" r="5.5"/><circle cx="62" cy="306" r="5.5"/></g>
+            <circle cx="70" cy="306" r="3.5" fill="#f8c94a" stroke-width="2.5"/>
+            <path d="M70 320V324" stroke-width="3.5"/>
+            <path d="M64 324H76" stroke="#f8c94a" stroke-width="5"/>
+            <path d="M70 324C80 328 82 340 70 350C58 340 60 328 70 324Z" fill="#8fd4b6" stroke-width="4"/>
+            <path d="M66 332C64 336 64 340 67 343" stroke="#ffffff" stroke-opacity="0.6" stroke-width="3" fill="none"/>
+            <circle cx="70" cy="356" r="5" fill="#ef4d4b" stroke-width="3"/>
+            <path d="M62 362H78L82 408H58Z" fill="#ef4d4b" stroke-width="4.5"/>
+            <path d="M61 367H79" stroke="#f8c94a" stroke-width="5"/>
+            <path d="M66 374V402M70 374V404M74 374V402" stroke="#c93a39" stroke-width="2.5"/>
+          </g>
+          <ellipse cx="46" cy="480" rx="32" ry="7" fill="#ffffff" stroke-width="4"/>
+          <path d="M18 478C18 464 40 461 42 478Z" fill="#fbf7ee" stroke-width="4"/>
+          <path d="M50 478C52 464 74 464 74 478Z" fill="#b9dca0" stroke-width="4"/>
+          <path d="M32 476C34 459 58 459 58 476Z" fill="#f6b6c8" stroke-width="4"/>
+        </g>
+
+        <!-- hanbok: a lucky pouch (bokjumeoni) on the base -->
+        <g class="hanbok">
+          <path d="M458 446L462 430L470 438L478 430L482 446" fill="#ef4d4b" stroke-width="4.5"/>
+          <path d="M452 486C438 486 436 464 448 454C454 449 460 447 466 446H474C480 447 486 449 492 454C504 464 502 486 488 486Z" fill="#ef4d4b" stroke-width="5"/>
+          <path d="M460 448H480" stroke="#f8c94a" stroke-width="6"/>
+          <circle cx="470" cy="468" r="8" fill="none" stroke="#f8c94a" stroke-width="3.5"/>
+          <path d="M466 448Q456 456 458 468M474 448Q484 456 482 468" stroke="#f8c94a" stroke-width="3" fill="none"/>
+        </g>
+      </g>
+    </svg>
+    <span class="slot-say" aria-hidden="true">Welcome to DLI<span class="slot-bang">!</span></span>
+  </button>
+  <p class="sr-only" aria-live="polite" data-slot-result></p>
+</figure>
+<script>
+  (function () {
+    var root = document.querySelector(".hero-slot");
+    if (!root) return;
+    var button = root.querySelector(".slot-machine");
+    var result = root.querySelector("[data-slot-result]");
+    // Outfit by month: hanbok in the month of Seollal or Chuseok, Christmas in December, the graduation cap otherwise.
+    // ?mascot=default, xmas or hanbok overrides it for a preview.
+    // Seollal and Chuseok follow the lunar calendar, so their months are listed by hand as [year, month] (month is 1 to 12).
+    var holidays = [
+      [2027, 2], [2027, 9], [2028, 1], [2028, 10],
+      [2029, 2], [2029, 9], [2030, 2], [2030, 9]
+    ];
+    var outfit = new URLSearchParams(location.search).get("mascot");
+    if (!outfit) {
+      var now = new Date();
+      outfit = now.getMonth() === 11 ? "xmas" : "default";
+      holidays.forEach(function (h) {
+        if (h[0] === now.getFullYear() && h[1] === now.getMonth() + 1) outfit = "hanbok";
+      });
+    }
+    var xmas = outfit === "xmas";
+    root.classList.toggle("is-xmas", xmas);
+    root.classList.toggle("is-hanbok", outfit === "hanbok");
+    // the speech bubble takes turns saying hello and inviting a pull
+    var say = root.querySelector(".slot-say");
+    var lines = ["Welcome to DLI!", "Press the bandit machine!"], line = 0;
+    if (say) setInterval(function () {
+      if (root.classList.contains("is-spinning") || document.hidden) return;
+      line = (line + 1) % lines.length;
+      // the "!" gets its own span so it can sit a little apart from the last letter
+      var bang = document.createElement("span");
+      bang.className = "slot-bang";
+      bang.textContent = "!";
+      say.textContent = lines[line].replace(/!$/, "");
+      say.appendChild(bang);
+      say.classList.remove("is-swap");
+      void say.offsetWidth;
+      say.classList.add("is-swap");
+    }, 2600);
+    var svg = root.querySelector("svg");
+    var NS = "http://www.w3.org/2000/svg";
+
+    // confetti that bursts out from behind the machine on a win
+    var burst = document.createElementNS(NS, "g");
+    burst.setAttribute("class", "slot-burst");
+    var colors = ["#f8c94a", "#ef4d4b", "#35b28b", "#f8c94a", "#8dbdc4"];
+    for (var b = 0; b < 16; b++) {
+      var ang = (b / 16) * Math.PI * 2 + (b % 2) * 0.2, dist = 230 + (b % 3) * 45;
+      var el = document.createElementNS(NS, b % 2 ? "circle" : "path");
+      if (b % 2) { el.setAttribute("cx", 256); el.setAttribute("cy", 330); el.setAttribute("r", 10); }
+      else el.setAttribute("d", "M256 310L262 324L276 330L262 336L256 350L250 336L236 330L250 324Z");
+      el.setAttribute("fill", colors[b % colors.length]);
+      el.setAttribute("stroke", "#1d1d1f");
+      el.setAttribute("stroke-width", "3");
+      el.style.setProperty("--dx", Math.round(Math.cos(ang) * dist) + "px");
+      el.style.setProperty("--dy", Math.round(Math.sin(ang) * dist * 0.8) + "px");
+      el.style.setProperty("--spin", (b % 4 - 1.5) * 120 + "deg");
+      burst.appendChild(el);
+    }
+    svg.insertBefore(burst, svg.querySelector("defs").nextSibling); // behind the machine, so it bursts out from it
+
+    // xmas: snow drifting down behind the machine, plus a few twinkling snowflakes
+    if (xmas) {
+    var snow = document.createElementNS(NS, "g");
+    snow.setAttribute("class", "xmas slot-snow");
+    for (var f = 0; f < 18; f++) {
+      var c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", 10 + Math.round(Math.random() * 492));
+      c.setAttribute("cy", -10);
+      c.setAttribute("r", 3 + (f % 3) * 1.5);
+      c.style.setProperty("--fall", (5 + Math.random() * 5).toFixed(1) + "s");
+      c.style.setProperty("--wait", (-Math.random() * 10).toFixed(1) + "s");
+      snow.appendChild(c);
+    }
+    [[36, 44], [492, 150], [22, 300], [500, 300]].forEach(function (p, k) {
+      var flake = document.createElementNS(NS, "path");
+      flake.setAttribute("class", "slot-flake");
+      flake.setAttribute("d", "M" + p[0] + " " + (p[1] - 10) + "v20M" + (p[0] - 8.7) + " " + (p[1] - 5) + "l17.4 10M" + (p[0] - 8.7) + " " + (p[1] + 5) + "l17.4 -10");
+      flake.style.animationDelay = k * 0.7 + "s";
+      snow.appendChild(flake);
+    });
+    svg.insertBefore(snow, svg.querySelector("defs").nextSibling);
+    }
+
+    // hanbok: flower petals drifting down behind the machine
+    if (outfit === "hanbok") {
+      var petals = document.createElementNS(NS, "g");
+      petals.setAttribute("class", "hanbok slot-petals");
+      for (var q = 0; q < 14; q++) {
+        var x = 10 + Math.round(Math.random() * 492), petal = document.createElementNS(NS, "path");
+        petal.setAttribute("d", q % 2 ? "M" + x + " -18c6 2 8 9 0 15c-8-6-6-13 0-15z" : "M" + x + " -14c7-3 13 1 12 7c-6 3-12 1-12-7z");
+        petal.style.setProperty("--fall", (6 + Math.random() * 5).toFixed(1) + "s");
+        petal.style.setProperty("--wait", (-Math.random() * 11).toFixed(1) + "s");
+        petals.appendChild(petal);
+      }
+      svg.insertBefore(petals, svg.querySelector("defs").nextSibling);
+    }
+    var strips = Array.prototype.slice.call(root.querySelectorAll(".slot-strip"));
+    var xs = [158.7, 256, 353.3], H = 136, Y = 330;
+    var shown = ["L", "L", "M"];
+    var tokens = ["D", "L", "I", "M", "K", "N", "U", "λ", "?", "#", "{}", "def", "the", "<s>", "</s>", "▁a", "if"];
+    var outcomes = [
+      { reels: ["D", "L", "I"], weight: 35, win: true },
+      { reels: ["K", "N", "U"], weight: 35, win: true },
+      { reels: ["L", "L", "M"], weight: 15, win: true },
+      { reels: null, weight: 15, win: false }
+    ];
+    var pulls = 0, busy = false, idleTimer = null;
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+    function draw() {
+      // the first pulls show the lab's name, then the university, then LLM. After that it is random.
+      if (pulls < 3) return outcomes[pulls];
+      var r = Math.random() * 100;
+      for (var i = 0; i < outcomes.length; i++) { if ((r -= outcomes[i].weight) < 0) break; }
+      var o = outcomes[Math.min(i, outcomes.length - 1)];
+      if (o.reels) return o;
+      // a near miss: two letters of DLI and a stray token
+      var miss = ["D", "L", "I"], slot = Math.floor(Math.random() * 3);
+      miss[slot] = pick(tokens.filter(function (t) { return t !== "D" && t !== "L" && t !== "I"; }));
+      return { reels: miss, win: false };
+    }
+    function fill(strip, i, list) {
+      strip.textContent = "";
+      list.forEach(function (t, k) {
+        var el = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        el.setAttribute("x", xs[i]);
+        el.setAttribute("y", Y + k * H);
+        if (t.length > 2) el.setAttribute("class", "is-long");
+        else if (t.length > 1) el.setAttribute("class", "is-mid");
+        el.textContent = t;
+        strip.appendChild(el);
+      });
+    }
+    function spin(i, target, ms) {
+      var strip = strips[i];
+      var list = [shown[i]];
+      for (var k = 0; k < 12 + i * 5; k++) list.push(pick(tokens));
+      list.push(target);
+      fill(strip, i, list);
+      // each reel lands with a small thunk
+      var done = function () { fill(strip, i, [target]); strip.style.transform = ""; shown[i] = target; strip.firstChild.classList.add("is-landed"); };
+      if (still.matches || !strip.animate) { done(); return Promise.resolve(); }
+      var a = strip.animate(
+        [{ transform: "translateY(0px)" }, { transform: "translateY(" + -(list.length - 1) * H + "px)" }],
+        { duration: ms, easing: "cubic-bezier(0.2, 0.7, 0.25, 1.06)", fill: "forwards" }
+      );
+      return a.finished.then(function () { done(); a.cancel(); });
+    }
+
+    // The eyes follow the mouse pointer. Each pupil moves inside its eye toward the pointer.
+    var eyes = [
+      { pupil: root.querySelectorAll(".slot-pupil")[0], cx: 218, cy: 182, bx: 226, by: 187 },
+      { pupil: root.querySelectorAll(".slot-pupil")[1], cx: 294, cy: 182, bx: 302, by: 187 }
+    ];
+    var pt = svg.createSVGPoint(), pending = null;
+    function look(clientX, clientY) {
+      var m = svg.getScreenCTM();
+      if (!m) return;
+      pt.x = clientX; pt.y = clientY;
+      var p = pt.matrixTransform(m.inverse());
+      eyes.forEach(function (e) {
+        var dx = p.x - e.cx, dy = p.y - e.cy, d = Math.sqrt(dx * dx + dy * dy) || 1;
+        var k = Math.min(1, d / 160) / d; // full reach once the pointer is a little away from the eye
+        var tx = e.cx + dx * k * 12 - e.bx, ty = e.cy + dy * k * 13 - e.by;
+        e.pupil.style.transform = "translate(" + tx.toFixed(1) + "px, " + ty.toFixed(1) + "px)";
+      });
+    }
+    window.addEventListener("pointermove", function (ev) {
+      if (ev.pointerType === "touch") return;
+      var x = ev.clientX, y = ev.clientY;
+      if (!pending) pending = requestAnimationFrame(function () { pending = null; look(x, y); });
+    }, { passive: true });
+    document.documentElement.addEventListener("mouseleave", function () {
+      eyes.forEach(function (e) { e.pupil.style.transform = ""; });
+    });
+
+    button.addEventListener("click", function () {
+      if (busy) return;
+      busy = true;
+      var o = draw();
+      pulls++;
+      clearTimeout(idleTimer);
+      root.classList.remove("is-win", "is-bam");
+      root.classList.add("is-pulling", "is-spinning", "has-pulled");
+      result.textContent = "";
+      setTimeout(function () { root.classList.remove("is-pulling"); }, 320);
+      Promise.all([spin(0, o.reels[0], 900), spin(1, o.reels[1], 1250), spin(2, o.reels[2], 1600)]).then(function () {
+        root.classList.remove("is-spinning");
+        // ba-bam: the machine bounces, the letters pop, and confetti bursts out of the reels
+        void root.offsetWidth;
+        root.classList.add("is-bam");
+        if (o.win) root.classList.add("is-win");
+        result.textContent = o.reels.join(" ") + (o.win ? ". Jackpot!" : ". No match.");
+        setTimeout(function () { busy = false; }, 450);
+        // after the celebration, go back to the idle look: brows down, welcome bubble back
+        idleTimer = setTimeout(function () { root.classList.remove("is-win", "is-bam"); }, 1800);
+      });
+    });
+  })();
+</script>

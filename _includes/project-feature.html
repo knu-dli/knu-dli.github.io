@@ -11,9 +11,9 @@
       {% if p.funding %}<span class="badge badge-muted">{{ p.funding }}</span>{% endif %}
       {% if p.period %}<span>{{ p.period }}</span>{% endif %}
     </div>
-    <h3>{{ p.title }}</h3>
+    <h3>{{ p.title | replace: "-", "&#8209;" }}</h3>
     {% if p.title_ko %}<p class="project-ko">{{ p.title_ko }}</p>{% endif %}
-    {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+    {% if p.description %}<p>{{ p.description | replace: "-", "&#8209;" }}</p>{% endif %}
     {% if p.pi or p.co_investigators %}
     <dl class="project-people">
       {% if p.pi %}<div><dt>Principal Investigator</dt><dd>{{ p.pi }}</dd></div>{% endif %}

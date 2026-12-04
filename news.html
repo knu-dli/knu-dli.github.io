@@ -17,11 +17,12 @@ permalink: /news/
           {% for n in y.items %}
           {% include news-href.html n=n %}
           <li{% if news_href %} class="has-post"{% endif %}>
-            <span class="nt-dot" aria-hidden="true">{{ n.icon | default: "•" }}</span>
+            <span class="nt-dot" aria-hidden="true">{% if n.icon %}{% include icon.html name=n.icon %}{% endif %}</span>
             <div class="nt-body">
               {% unless n.label %}<time datetime="{{ n.date | date: '%Y-%m' }}">{{ n.date | date: '%B' }}</time>{% endunless %}
-              <p>{{ n.text }}{% if news_href %} <a class="news-more" href="{{ news_href }}">{{ news_label }}<span class="sr-only"> about this news</span> →</a>{% endif %}</p>
+              <p>{{ n.text }}</p>
             </div>
+            {% if news_href %}<a class="news-more" href="{{ news_href }}">{{ news_label }}<span class="sr-only"> about this news</span> →</a>{% endif %}
           </li>
           {% endfor %}
         </ol>

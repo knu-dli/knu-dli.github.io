@@ -5,7 +5,7 @@ layout: default
 <article class="page news-post">
   <header class="page-header">
     <p class="eyebrow"><a href="{{ '/news/' | relative_url }}">News</a> · <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%B %Y' }}</time></p>
-    <h1>{% if item.icon %}<span class="news-post-icon" aria-hidden="true">{{ item.icon }}</span> {% endif %}{{ page.title }}</h1>
+    <h1>{{ page.title }}</h1>
     {% if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
   </header>
   <div class="prose">
