@@ -2,9 +2,9 @@
 :root {
   /* KNU identity colors. KNU Red (C10 M100 Y100) is toned down a little for the screen,
      the grays lean toward KNU Gray, and the supporting gold and teal mark warnings and success. */
-  --bg: #ffffff;
-  --bg-soft: #f7f6f4;
-  --surface: #ffffff;
+  --bg: #f7f6f2;
+  --bg-soft: #f2efe7;
+  --surface: #fffefb;
   --text: #1a1918;
   --text-muted: #4d4a47;
   --text-faint: #75716c;
