@@ -64,8 +64,9 @@ p, li, dd, figcaption, td { text-wrap: pretty; }
 .header-inner { display: flex; align-items: center; gap: 8px; height: 92px; }
 .brand { display: flex; align-items: center; gap: 14px; margin-right: auto; color: var(--text); }
 .brand:hover { text-decoration: none; }
-.brand-mark { width: 64px; height: 64px; flex-shrink: 0; }
-.brand-text { font-weight: 750; font-size: 19px; line-height: 1.2; letter-spacing: -0.01em; }
+.brand-mark { width: 88px; height: auto; flex-shrink: 0; }
+.brand-text { font-weight: 750; font-size: 25px; line-height: 1.15; letter-spacing: -0.02em; white-space: nowrap; }
+@media (max-width: 480px) { .brand-mark { width: 72px; } .brand-text { font-size: 19px; } }
 .site-nav { display: flex; gap: 4px; }
 .site-nav a {
   color: var(--text); font-size: 17px; font-weight: 650;
@@ -75,7 +76,7 @@ p, li, dd, figcaption, td { text-wrap: pretty; }
 .site-nav a[aria-current="page"] { color: #fff; background: var(--primary-bg); }
 .nav-toggle, .nav-toggle-label { display: none; }
 
-@media (max-width: 1040px) {
+@media (max-width: 1140px) {
   .nav-toggle-label {
     display: grid; place-items: center; width: 40px; height: 40px; cursor: pointer; border-radius: 8px;
   }
@@ -97,7 +98,7 @@ p, li, dd, figcaption, td { text-wrap: pretty; }
 /* the title fills the text column: its longest line, "Data & Language", is about 7.6em wide */
 .hero-text { container-type: inline-size; }
 .hero h1 { font-size: clamp(36px, 13cqi, 104px); margin: 0 0 20px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; }
-.hero h1 .dli { color: var(--accent); } /* the D, L and I of the lab's name */
+.dli { color: var(--accent); } /* the D, L and I of the lab's name, in the hero title and the header */
 .hero-univ { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; font-size: 18px; font-weight: 750; letter-spacing: 0.08em; }
 .hero-univ img { width: 44px; height: auto; flex: none; }
 @media (max-width: 640px) { .hero-univ { font-size: 14px; gap: 10px; } .hero-univ img { width: 34px; } }
@@ -196,7 +197,22 @@ p, li, dd, figcaption, td { text-wrap: pretty; }
 @keyframes slot-ping { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.6); } }
 @keyframes slot-tug-knob { 0%, 70%, 100% { transform: none; } 78% { transform: translateY(26px); } 86% { transform: translateY(-4px); } 92% { transform: none; } }
 @keyframes slot-tug-stick { 0%, 70%, 100% { transform: none; } 78% { transform: scaleY(0.65); } 86% { transform: scaleY(1.05); } 92% { transform: none; } }
-/* xmas decorations in hero-slot.html */
+/* outfits in hero-slot.html: the graduation cap all year, the santa hat and xmas decorations in December (.is-xmas),
+   the gat and a lucky pouch around Seollal and Chuseok (.is-hanbok) */
+.hero-slot:not(.is-xmas) .xmas, .hero-slot:not(.is-xmas) .slot-hat,
+.hero-slot:not(.is-hanbok) .hanbok, .hero-slot:not(.is-hanbok) .slot-gat,
+.hero-slot.is-xmas .slot-cap, .hero-slot.is-hanbok .slot-cap { display: none; }
+.slot-tassel { transform-box: view-box; transform-origin: 95px 114px; animation: slot-tassel 3.4s ease-in-out infinite; }
+.hero-slot.is-bam .slot-tassel { animation: slot-tassel 0.5s ease-in-out 3; }
+.slot-petals path { fill: #f6b6c8; stroke: #e58aa3; stroke-width: 1.5; animation: slot-snowfall var(--fall) linear var(--wait) infinite; }
+.slot-cloud { animation: slot-float 4.5s ease-in-out infinite; }
+.slot-cloud:nth-of-type(2) { animation-delay: -1.5s; }
+.slot-cloud:nth-of-type(3) { animation-delay: -3s; }
+.slot-norigae { transform-box: view-box; transform-origin: 93px 286px; animation: slot-norigae 3.8s ease-in-out infinite; }
+.hero-slot.is-bam .slot-norigae { animation: slot-norigae 0.5s ease-in-out 3; }
+@keyframes slot-float { 0%, 100% { transform: none; } 50% { transform: translateY(-7px); } }
+@keyframes slot-norigae { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-3deg); } }
+@keyframes slot-tassel { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(-5deg); } }
 .slot-snow circle { fill: #dbe5f4; animation: slot-snowfall var(--fall) linear var(--wait) infinite; }
 .slot-flake { fill: none; stroke: #b9cbe6; stroke-width: 3.5; stroke-linecap: round; transform-box: fill-box; transform-origin: center; animation: slot-twinkle 3s ease-in-out infinite; }
 .hero-slot .slot-bulb { animation: slot-bulb 1.6s steps(1) infinite; }
