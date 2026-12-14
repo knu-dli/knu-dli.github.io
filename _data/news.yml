@@ -3,6 +3,11 @@
 # post: optional; the file name (without .md) of a post in _news/. The news item then links to that post.
 # link: optional; used when there is no post, e.g. /publications/#<slug> for a paper. link_label sets the link text (default "See details").
 # icon: one emoji, e.g. 🎉 paper accepted · 🚀 project/funding · 📝 reviewing & service · ☁️ resources · 🏆 award · 👋 new member · 🎓 graduation · 🎤 invited talk
+- date: 2026-12-14
+  icon: 🎉
+  link: /publications/#trellis-sigmod2027
+  link_label: View paper
+  text: "Our paper <em>Trellis: Sharing Physical-Property Enforcement in Multi-Query Optimization for Distributed Query Processing</em> has been accepted to SIGMOD 2027."
 - date: 2026-12-03
   icon: 🎉
   link: /publications/#jet-arxiv2026

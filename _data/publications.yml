@@ -20,6 +20,12 @@
   id: conference
   items:
     - year: 2027
+      slug: trellis-sigmod2027
+      title: "Trellis: Sharing Physical-Property Enforcement in Multi-Query Optimization for Distributed Query Processing"
+      authors: Wooseok Jung, Yoonseo Ahn, Eunmin Oh, Kijae Hong, Seonghyeon Lee, Yeonsu Park
+      venue: SIGMOD 2027
+      venue_detail: "Proceedings of the 2027 International Conference on Management of Data"
+    - year: 2027
       slug: timely-response-eacl2027
       title: "From What to Respond to When to Respond: Timely Response Generation for Open-domain Dialog Agents"
       authors: Seongbo Jang, Minjin Jeon, Jaehoon Lee, Seonghyeon Lee, Dongha Lee, Hwanjo Yu
