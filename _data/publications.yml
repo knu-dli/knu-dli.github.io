@@ -1,4 +1,5 @@
 # Lab members' names (from _data/members.yml) are highlighted automatically.
+# award: optional; shown as a highlighted line with 🏆 (may contain HTML)
 # links: paper (official publisher / ACL Anthology page), arxiv, code, project — shown as buttons in that order
 # presented: optional list of non-archival venues (e.g. workshops), each shown as-is on its own line
 # slug: optional anchor id (default: slugified title), so news can link to /publications/#<slug>
@@ -104,11 +105,13 @@
         paper: https://aclanthology.org/2024.findings-naacl.181/
         arxiv: https://arxiv.org/abs/2403.10575
     - year: 2024
+      slug: kodialogbench-lrec-coling2024
       title: "KoDialogBench: Evaluating Conversational Understanding of Language Models with Korean Dialogue Benchmark"
       authors: "Seonghyeon Lee*, Seongbo Jang*, Hwanjo Yu"
       note: "*: Equal contribution"
       venue: LREC-COLING 2024
       venue_detail: Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation
+      award: "Best Case for Scientific Achievement, <a href='https://aihub.or.kr/aihubnews/notice/view.do?nttSn=10577&currMenu=132&topMenu=103' target='_blank' rel='noopener'>2026 AI-Hub Data Utilization Excellence Awards</a> (NIA)"
       links:
         paper: https://aclanthology.org/2024.lrec-main.865/
         arxiv: https://arxiv.org/abs/2402.17377

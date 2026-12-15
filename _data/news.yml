@@ -8,6 +8,11 @@
   link: /publications/#trellis-sigmod2027
   link_label: View paper
   text: "Our paper <em>Trellis: Sharing Physical-Property Enforcement in Multi-Query Optimization for Distributed Query Processing</em> has been accepted to SIGMOD 2027."
+- date: 2026-12-07
+  icon: 🏆
+  link: /publications/#kodialogbench-lrec-coling2024
+  link_label: View paper
+  text: "Our Korean dialogue benchmark <a href='https://aclanthology.org/2024.lrec-main.865/'><em>KoDialogBench</em></a> (LREC-COLING 2024) has been selected as the best case for scientific achievement in the <a href='https://aihub.or.kr/aihubnews/notice/view.do?nttSn=10577&currMenu=132&topMenu=103'>2026 AI-Hub Data Utilization Excellence Awards</a> by NIA."
 - date: 2026-12-03
   icon: 🎉
   link: /publications/#jet-arxiv2026

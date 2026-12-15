@@ -464,6 +464,8 @@ img { max-width: 100%; display: block; }
 .pub-note, .pub-detail { color: var(--text-faint); font-size: 14px; }
 .pub-detail { font-style: italic; }
 .pub-presented { color: var(--text-muted); font-size: 14px; }
+.pub-body .pub-award { color: var(--accent); font-size: 14px; font-weight: 600; margin-top: 4px !important; }
+.pub-body .pub-award a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .pub-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px !important; }
 .pub-btn {
   display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; line-height: 1;
