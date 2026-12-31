@@ -39,7 +39,10 @@ body {
   background: var(--bg);
   word-break: keep-all;
   overflow-wrap: break-word;
+  /* the footer sits at the bottom of the window on a page shorter than the window (Contact), instead of floating mid-screen */
+  min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
 }
+main { flex: 1 0 auto; width: 100%; } /* takes the spare height. The width is set since auto side margins stop a flex item from stretching */
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 h1, h2, h3 { line-height: 1.25; letter-spacing: -0.01em; }
