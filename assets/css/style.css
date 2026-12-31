@@ -776,9 +776,9 @@ html:has(.is-tabbed) { scroll-padding-top: calc(var(--sticky-top) + 82px); }
 .footer-logo-name b { display: block; font-weight: 800; color: #6f6e6c; }
 @media (max-width: 640px) { .footer-logo { padding-right: 0; border-right: 0; } }
 .footer-links { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
-/* a full-width last row: the update date and who made the site, small but readable */
+/* a full-width last row: the update date, small but readable */
 .footer-meta { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 8px; }
 .footer-inner .footer-meta p { margin: 0; font-size: 13px; color: var(--text-faint); }
-.footer-meta span, .footer-meta time { color: var(--text-muted); font-weight: 600; }
+.footer-meta time { color: var(--text-muted); font-weight: 600; }
 .footer-links a { color: var(--text-muted); }
 @media (pointer: coarse) { .footer-links a { padding: 6px 0; } } /* a taller target for fingers */
