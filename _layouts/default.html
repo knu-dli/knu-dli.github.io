@@ -6,9 +6,9 @@
   {% comment %}
     Security: GitHub Pages cannot send response headers, so the policy is set here.
     Scripts may only come from this site (the inline ones are ours), the font CSS only from jsDelivr,
-    and frames only from Google Maps. Local preview builds also allow Jekyll's live-reload server. Plugins, <base> changes and form posts elsewhere are blocked.
+    and frames only from Google Maps. Local preview builds also allow Jekyll's live-reload server. Embedded objects may only be files of this site (the PDF of a news post, see news-post.html. The browser shows a PDF in a frame, which is why frames allow this site too). <base> changes and form posts elsewhere are blocked.
   {% endcomment %}
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'{% if jekyll.environment == 'development' %} http://localhost:35729{% endif %}; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: https:; frame-src https://maps.google.com https://www.google.com; connect-src 'self'{% if jekyll.environment == 'development' %} ws://localhost:35729{% endif %}; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'{% if jekyll.environment == 'development' %} http://localhost:35729{% endif %}; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: https:; frame-src 'self' https://maps.google.com https://www.google.com; connect-src 'self'{% if jekyll.environment == 'development' %} ws://localhost:35729{% endif %}; object-src 'self'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   {% seo %}
   <link rel="preconnect" href="https://cdn.jsdelivr.net">

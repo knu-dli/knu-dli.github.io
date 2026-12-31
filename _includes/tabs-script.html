@@ -60,7 +60,9 @@
       a.setAttribute("aria-controls", panels[i].id);
     });
 
+    var open = -1; // the tab on show
     function show(i, focus) {
+      open = i;
       tabs.forEach(function (a, k) {
         a.setAttribute("aria-selected", k === i ? "true" : "false");
         a.tabIndex = k === i ? 0 : -1;
@@ -92,6 +94,8 @@
       try { id = decodeURIComponent(id); } catch (err) { id = ""; } // a malformed hash opens the first tab
       var el = id && document.getElementById(id);
       var i = el ? panels.findIndex(function (p) { return p.contains(el); }) : -1;
+      // a link to something outside the panels (the "Skip to content" link) leaves the open tab as it is
+      if (el && i < 0 && open >= 0) return;
       show(i < 0 ? 0 : i);
       if (scroll && i >= 0) {
         if (heads[i] === el) bringTabsIntoView(i);

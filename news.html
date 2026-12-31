@@ -30,7 +30,7 @@ permalink: /news/
       {% endfor %}
     </div>
     <aside class="toc-aside">
-      <nav class="toc-side" aria-label="Years">
+      <nav class="toc-side toc-years" aria-label="Years">
         <p class="toc-title">By year</p>
         <ol>
           {% for y in years %}<li><a href="#y{{ y.name }}">{{ y.name }} <span class="toc-count">{{ y.items.size }}</span></a></li>{% endfor %}

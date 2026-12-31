@@ -68,7 +68,7 @@ p, li, dd, figcaption, td { text-wrap: pretty; }
 /* short viewports (a phone on its side, a laptop zoomed to 200%): the header scrolls away instead of covering a quarter of the screen */
 @media (max-height: 520px) {
   :root { --sticky-top: 0px; }
-  .site-header { position: static; }
+  .site-header { position: relative; } /* not static: its z-index keeps the open menu above the page */
 }
 @media (prefers-reduced-transparency: reduce) { .site-header { background: var(--bg); backdrop-filter: none; } }
 .header-inner { display: flex; align-items: center; gap: 8px; height: var(--header-h); }
@@ -408,6 +408,11 @@ p, li, dd, figcaption, td { text-wrap: pretty; }
   }
   .toc-side a[aria-current] { border-color: var(--border); color: var(--text-muted); font-weight: 400; }
 }
+/* News: the list of years is set in large numerals (like the tab rail on Join Us) */
+@media (min-width: 961px) {
+  .toc-years a, .toc-years a[aria-current] { padding: 10px 0 10px 18px; font-size: 22px; font-weight: 750; line-height: 1.2; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .toc-years .toc-count { margin-left: 8px; font-size: 14px; letter-spacing: 0; }
+}
 
 /* ---------- tabs mode (pages with `tabs: true`, see _includes/tabs-script.html) ---------- */
 html:has(.is-tabbed) { scroll-padding-top: calc(var(--sticky-top) + 82px); }
@@ -443,12 +448,16 @@ html:has(.is-tabbed) { scroll-padding-top: calc(var(--sticky-top) + 82px); }
 .tab-panel[hidden] { display: none; }
 @keyframes tab-in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .tab-panel { animation: none; } }
-/* wide screens: the tabs move to a rail on the left and the panel sits beside it, so the page is not half empty.
-   tabs-script.html checks the rail by its flex-direction when it works out how far to scroll. */
+/* wide screens: the tabs move to a rail at the right edge of the page (where News has its list of years) and the panel
+   sits beside it, so the page is not half empty. tabs-script.html checks the rail by its flex-direction when it works out how far to scroll. */
 @media (min-width: 1100px) {
   html:has(.is-tabbed) { scroll-padding-top: calc(var(--sticky-top) + 20px); }
-  .page .prose.is-tabbed { display: grid; grid-template-columns: 300px minmax(0, 780px); column-gap: 72px; align-items: start; margin-top: 40px; }
+  .page .prose.is-tabbed { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 72px; align-items: start; margin-top: 40px; }
+  /* the panel and its text run up to the rail, so no empty band is left between them */
+  .is-tabbed > .tab-panel { grid-column: 1; grid-row: 1; max-width: none; }
+  .is-tabbed .tab-panel :is(p, li) { max-width: none; }
   .page-tabs {
+    grid-column: 2; grid-row: 1; /* it comes first in the HTML, so it is placed by hand */
     top: calc(var(--sticky-top) + 24px); flex-direction: column; gap: 0; margin: 0;
     border-bottom: 0; border-left: 1px solid var(--border); overflow: visible;
   }
@@ -457,6 +466,13 @@ html:has(.is-tabbed) { scroll-padding-top: calc(var(--sticky-top) + 82px); }
   /* the divider before the last tab lies flat here */
   .page-tabs a:last-child:not(:first-child) { margin: 25px 0 0 -1px; }
   .page-tabs a:last-child:not(:first-child)::before { left: 18px; right: 0; top: -13px; bottom: auto; width: auto; height: 1px; }
+}
+/* on paper every section is printed one after another, each under its own heading, not only the open tab */
+@media print {
+  .page .prose.is-tabbed { display: block; }
+  .page-tabs, .tab-pager { display: none; }
+  .tab-panel, .tab-panel[hidden] { display: block; animation: none; }
+  .is-tabbed .tab-panel > h2:first-child { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; margin: 40px 0 20px; }
 }
 .tab-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
 .tab-pager a { display: grid; gap: 2px; padding: 14px 18px; border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); }
@@ -589,13 +605,15 @@ html:has(.is-tabbed) { scroll-padding-top: calc(var(--sticky-top) + 82px); }
 .news-year, .news-timeline, .news-timeline li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
 .news-year + .news-year { margin-top: 40px; }
 .news-year h2 { grid-column: 1 / -1; margin: 0 0 12px; padding-bottom: 14px; border-bottom: 2px solid var(--text); }
+/* a jump to the newest year (the first one) goes to the very top, so the page title is not cut off */
+.news-year:first-child h2 { scroll-margin-top: 100vh; }
 .news-year h2 .count, .toc-count { font-size: 13px; font-weight: 600; color: var(--text-faint); margin-left: 4px; }
 .news-timeline { position: relative; list-style: none; margin: 0; padding: 0; }
 .news-timeline::before {
   content: ""; position: absolute; left: 17px; top: 18px; bottom: 18px; width: 2px; background: var(--border);
 }
 .news-timeline li { position: relative; padding: 12px 0; }
-.news-timeline .news-more { grid-column: 3; padding: 2px 0 0 8px; font-size: 14px; }
+.news-timeline .news-more { grid-column: 3; justify-self: end; padding: 2px 0 0 8px; font-size: 14px; } /* ends on the page's right edge */
 .nt-dot {
   position: relative; z-index: 1; width: 36px; height: 36px; border-radius: 50%;
   display: grid; place-items: center; font-size: 20px; line-height: 1; color: var(--accent);
@@ -608,7 +626,7 @@ html:has(.is-tabbed) { scroll-padding-top: calc(var(--sticky-top) + 82px); }
 .nt-body em { color: var(--text); font-style: normal; font-weight: 600; }
 @media (max-width: 640px) {
   .news-years, .news-year, .news-timeline, .news-timeline li { grid-template-columns: 36px minmax(0, 1fr); }
-  .news-timeline .news-more { grid-column: 2; padding: 4px 0 0; }
+  .news-timeline .news-more { grid-column: 2; justify-self: start; padding: 4px 0 0; }
 }
 
 /* news items with a post: the whole card links to it */
