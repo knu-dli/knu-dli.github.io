@@ -76,7 +76,9 @@
     // After switching from far down the page (e.g. a "Next" link), go back to the start of the panel.
     function bringTabsIntoView(i) {
       var header = document.querySelector(".site-header");
-      var offset = (header ? header.offsetHeight : 0) + nav.offsetHeight + 16; // sticky header + sticky tab bar
+      // sticky header + sticky tab bar. On short viewports the header does not stick (see style.css), so it takes no room.
+      var sticks = header && getComputedStyle(header).position === "sticky";
+      var offset = (sticks ? header.offsetHeight : 0) + nav.offsetHeight + 16;
       var top = panels[i].getBoundingClientRect().top;
       if (top < offset || top > window.innerHeight * 0.6) {
         window.scrollTo({ top: window.scrollY + top - offset });

@@ -256,11 +256,14 @@
     var xmas = outfit === "xmas";
     root.classList.toggle("is-xmas", xmas);
     root.classList.toggle("is-hanbok", outfit === "hanbok");
+    // Reduced motion (an OS or browser setting): the CSS stops every animation, and here the bubble keeps one line,
+    // the reels show the result at once and the eyes stay put. It is read each time, so a change of the setting applies right away.
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)");
     // the speech bubble takes turns saying hello and inviting a pull
     var say = root.querySelector(".slot-say");
     var lines = ["Welcome to DLI!", "Press the bandit machine!"], line = 0;
     if (say) setInterval(function () {
-      if (root.classList.contains("is-spinning") || document.hidden) return;
+      if (still.matches || root.classList.contains("is-spinning") || document.hidden) return;
       line = (line + 1) % lines.length;
       // the "!" gets its own span so it can sit a little apart from the last letter
       var bang = document.createElement("span");
@@ -341,7 +344,6 @@
       { reels: null, weight: 15, win: false }
     ];
     var pulls = 0, busy = false, idleTimer = null;
-    var still = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
     function draw() {
@@ -404,6 +406,7 @@
     }
     window.addEventListener("pointermove", function (ev) {
       if (ev.pointerType === "touch") return;
+      if (still.matches) { if (eyes[0].pupil.style.transform) eyes.forEach(function (e) { e.pupil.style.transform = ""; }); return; }
       var x = ev.clientX, y = ev.clientY;
       if (!pending) pending = requestAnimationFrame(function () { pending = null; look(x, y); });
     }, { passive: true });

@@ -21,13 +21,14 @@
   --radius: 12px;
   --maxw: 1440px;
   --measure: 680px; /* one line length for all running text, so lines break at the same width everywhere */
+  --sticky-top: 92px; /* the room the sticky header takes at the top of the viewport (0 where it does not stick) */
   --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   color-scheme: light;
 }
 
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 112px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--sticky-top) + 20px); }
 body {
   margin: 0;
   font-family: var(--font);
@@ -61,6 +62,12 @@ p, li, dd, figcaption, td { text-wrap: pretty; }
   backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid var(--border);
 }
+/* short viewports (a phone on its side, a laptop zoomed to 200%): the header scrolls away instead of covering a quarter of the screen */
+@media (max-height: 520px) {
+  :root { --sticky-top: 0px; }
+  .site-header { position: static; }
+}
+@media (prefers-reduced-transparency: reduce) { .site-header { background: var(--bg); backdrop-filter: none; } }
 .header-inner { display: flex; align-items: center; gap: 8px; height: 92px; }
 .brand { display: flex; align-items: center; gap: 14px; margin-right: auto; color: var(--text); }
 .brand:hover { text-decoration: none; }
@@ -85,12 +92,21 @@ p, li, dd, figcaption, td { text-wrap: pretty; }
   }
   .nav-toggle-label span::before { position: absolute; top: -6px; }
   .nav-toggle-label span::after { position: absolute; top: 6px; }
+  /* the checkbox stays in the tab order (hidden from sight only), so the menu opens from the keyboard with Space */
+  .nav-toggle { display: block; position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+  .nav-toggle:focus-visible + .nav-toggle-label { outline: 2px solid var(--accent); outline-offset: 2px; }
   .site-nav {
     display: none; position: absolute; top: 92px; left: 0; right: 0;
     flex-direction: column; padding: 8px 16px 16px; background: var(--bg); border-bottom: 1px solid var(--border);
+    max-height: calc(100vh - 92px); max-height: calc(100dvh - 92px); overflow-y: auto; /* an open menu taller than the screen scrolls */
   }
   .nav-toggle:checked ~ .site-nav { display: flex; }
+  /* Windows high contrast drops background colors, which is what draws the three bars */
+  @media (forced-colors: active) {
+    .nav-toggle-label span, .nav-toggle-label span::before, .nav-toggle-label span::after { forced-color-adjust: none; background: CanvasText; }
+  }
 }
+@media (forced-colors: active) { .site-nav a[aria-current="page"] { outline: 2px solid; outline-offset: -2px; } }
 
 /* ---------- hero ---------- */
 .hero { padding: 72px 0 40px; }
@@ -164,15 +180,20 @@ p, li, dd, figcaption, td { text-wrap: pretty; }
 .hero-slot .slot-lever-stick { transform-origin: bottom; transition: transform 0.25s ease; }
 .hero-slot .slot-lever-knob { transition: transform 0.25s ease; }
 .hero-slot .slot-pupil { transition: transform 0.12s ease-out; }
-.slot-machine:hover .slot-lever-knob { transform: translateY(6px); }
-.slot-machine:hover .slot-lever-stick { transform: scaleY(0.92); }
+/* only with a real pointer: on a touch screen :hover sticks after a tap and would leave the lever half pressed */
+@media (hover: hover) {
+  .slot-machine:hover .slot-lever-knob { transform: translateY(6px); }
+  .slot-machine:hover .slot-lever-stick { transform: scaleY(0.92); }
+}
 /* "press me" hint until the first pull: the lever tugs itself and a ring pings around the knob */
 .hero-slot .slot-ping { transform-box: fill-box; transform-origin: center; opacity: 0; }
 .hero-slot:not(.has-pulled) .slot-ping { animation: slot-ping 1.6s ease-out infinite; }
 .hero-slot:not(.has-pulled) .slot-lever-knob { animation: slot-tug-knob 2.4s ease-in-out 1s infinite; }
 .hero-slot:not(.has-pulled) .slot-lever-stick { animation: slot-tug-stick 2.4s ease-in-out 1s infinite; }
-.hero-slot:not(.has-pulled) .slot-machine:hover .slot-lever-knob,
-.hero-slot:not(.has-pulled) .slot-machine:hover .slot-lever-stick { animation: none; }
+@media (hover: hover) {
+  .hero-slot:not(.has-pulled) .slot-machine:hover .slot-lever-knob,
+  .hero-slot:not(.has-pulled) .slot-machine:hover .slot-lever-stick { animation: none; }
+}
 .hero-slot.is-pulling .slot-lever-knob { transform: translateY(66px); }
 .hero-slot.is-pulling .slot-lever-stick { transform: scaleY(0.12); }
 .hero-slot .slot-eye { animation: slot-blink 5s infinite; }
@@ -225,8 +246,11 @@ p, li, dd, figcaption, td { text-wrap: pretty; }
 @keyframes slot-type { 0%, 100% { transform: none; } 50% { transform: translateY(-5px); } }
 @keyframes slot-flash { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.25); opacity: 0.4; } 100% { transform: scale(1); opacity: 1; } }
 @keyframes slot-hop { 0%, 100% { transform: none; } 40% { transform: translateY(-18px); } }
+/* reduced motion: everything holds still. The reels show the result at once (see the script), and the falling snow
+   and petals are hidden, since without their animation they would sit in a row above the machine. */
 @media (prefers-reduced-motion: reduce) {
-  .hero-slot *, .hero-slot *::before { animation: none !important; transition: none !important; }
+  .hero-slot *, .hero-slot *::before, .hero-slot *::after { animation: none !important; transition: none !important; }
+  .slot-snow circle, .slot-petals path { display: none; }
 }
 .hero-visual img {
   width: 100%; height: auto; border-radius: 24px; border: 1px solid var(--border);
@@ -293,7 +317,9 @@ p, li, dd, figcaption, td { text-wrap: pretty; }
 /* section headings: one size across the site (News, Projects, Faculty, International Conference ...) */
 .section h2, .page h2 { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px; }
 @media (max-width: 640px) { .section h2, .page h2 { font-size: 26px; } }
-.section-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; }
+/* narrow phones: a link that no longer fits beside the heading wraps under it, and keeps the heading's distance to what follows */
+@media (max-width: 480px) { .section-head > a { margin-bottom: 20px; } }
 .section-head a {
   display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border: 1px solid var(--accent); border-radius: 999px;
   font-weight: 650; font-size: 16px; line-height: 1; white-space: nowrap; color: var(--accent);
@@ -359,7 +385,7 @@ p, li, dd, figcaption, td { text-wrap: pretty; }
 
 .page-with-toc { display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: 56px; align-items: start; }
 .page-with-toc .prose > h2:first-child { margin-top: 0; padding-top: 0; }
-.toc-aside { position: sticky; top: 116px; }
+.toc-aside { position: sticky; top: calc(var(--sticky-top) + 24px); }
 .toc-title { margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-faint); }
 .toc-side ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--border); }
 .toc-side a {
@@ -380,12 +406,12 @@ p, li, dd, figcaption, td { text-wrap: pretty; }
 }
 
 /* ---------- tabs mode (pages with `tabs: true`, see _includes/tabs-script.html) ---------- */
-html:has(.is-tabbed) { scroll-padding-top: 174px; }
+html:has(.is-tabbed) { scroll-padding-top: calc(var(--sticky-top) + 82px); }
 /* the tab bar spans the full page width, the panels keep the reading width */
 .page .prose.is-tabbed { max-width: none; }
 .is-tabbed > .tab-panel { max-width: 780px; }
 .page-tabs {
-  position: sticky; top: 92px; z-index: 10; display: flex; gap: 4px;
+  position: sticky; top: var(--sticky-top); z-index: 10; display: flex; gap: 4px;
   margin: 36px 0 32px; background: var(--bg); border-bottom: 1px solid var(--border);
   overflow-x: auto; scrollbar-width: none;
 }
@@ -595,13 +621,18 @@ html:has(.is-tabbed) { scroll-padding-top: 174px; }
   margin: 0 0 24px; padding-bottom: 14px; border-bottom: 2px solid var(--text);
 }
 .member-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-@media (max-width: 720px) { .member-grid { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .member-grid { grid-template-columns: minmax(0, 1fr); } }
 .member { display: flex; gap: 20px; align-items: center; padding: 18px; border-radius: var(--radius); border: 2px solid var(--text); background: var(--surface); box-shadow: 0 1px 2px rgb(26 25 24 / 0.06); }
 .member-grid .member:hover { border-color: var(--accent); }
 .avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); box-shadow: 0 1px 3px rgb(0 0 0 / 0.08); }
 /* faculty: same two-column grid as students, with a portrait (tall rectangle) photo */
 .member-grid-lg .member { padding: 22px; gap: 22px; align-items: flex-start; }
 .member-grid-lg .avatar { width: 112px; height: 140px; border-radius: 10px; object-position: center top; }
+/* narrow phones: a smaller photo leaves the text enough room */
+@media (max-width: 400px) {
+  .member-grid-lg .member { padding: 16px; gap: 14px; }
+  .member-grid-lg .avatar { width: 84px; height: 105px; }
+}
 .member-grid-lg .member h3 { font-size: 20px; }
 .member-grid-lg .member p { font-size: 15px; }
 .member h3 a { color: inherit; }
@@ -707,7 +738,8 @@ html:has(.is-tabbed) { scroll-padding-top: 174px; }
 .news-timeline li:hover .nt-body { background: var(--bg-soft); transform: translateX(4px); }
 .news-list li { transition: background-color 160ms ease, transform 160ms ease; border-radius: 8px; }
 .news-list li:hover { background: var(--bg-soft); transform: translateX(4px); }
-@media (prefers-reduced-motion: reduce) {
+/* no hover movement with reduced motion, nor on touch screens, where :hover sticks to the last thing tapped */
+@media (prefers-reduced-motion: reduce), (hover: none) {
   .card, .project, .member, .glance-item, .contact-card, .member .avatar, .pub, .nt-dot, .nt-body, .news-list li { transition: none; }
   .card:hover, .project:hover, .member:hover, .glance-item:hover, .contact-card:hover, .member:hover .avatar,
   .news-timeline li:hover .nt-dot, .news-timeline li:hover .nt-body, .news-list li:hover { transform: none; }
@@ -730,3 +762,4 @@ html:has(.is-tabbed) { scroll-padding-top: 174px; }
 .footer-inner .footer-meta p { margin: 0; font-size: 13px; color: var(--text-faint); }
 .footer-meta span, .footer-meta time { color: var(--text-muted); font-weight: 600; }
 .footer-links a { color: var(--text-muted); }
+@media (pointer: coarse) { .footer-links a { padding: 6px 0; } } /* a taller target for fingers */
