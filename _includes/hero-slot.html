@@ -236,33 +236,99 @@
   (function () {
     var root = document.querySelector(".hero-slot");
     if (!root) return;
+    var svg = root.querySelector("svg");
     var button = root.querySelector(".slot-machine");
     var result = root.querySelector("[data-slot-result]");
-    // Outfit by month: hanbok in the month of Seollal or Chuseok, Christmas in December, the graduation cap otherwise.
+    var say = root.querySelector(".slot-say");
+    // Reduced motion (an OS or browser setting): the CSS stops every animation, and here the bubble keeps one line,
+    // the reels show the result at once and the eyes stay put. It is read each time, so a change of the setting applies right away.
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+    function el(name, attrs) {
+      var node = document.createElementNS("http://www.w3.org/2000/svg", name);
+      for (var key in attrs) node.setAttribute(key, attrs[key]);
+      return node;
+    }
+    // scenery made here goes right after <defs>, so it is drawn behind the machine
+    function putBehind(node) { svg.insertBefore(node, svg.querySelector("defs").nextSibling); }
+
+    // ---------- outfit ----------
+    // By month: hanbok in the month of Seollal or Chuseok, Christmas in December, the graduation cap otherwise.
     // ?mascot=default, xmas or hanbok overrides it for a preview.
     // Seollal and Chuseok follow the lunar calendar, so their months are listed by hand as [year, month] (month is 1 to 12).
     var holidays = [
       [2027, 2], [2027, 9], [2028, 1], [2028, 10],
       [2029, 2], [2029, 9], [2030, 2], [2030, 9]
     ];
-    var outfit = new URLSearchParams(location.search).get("mascot");
-    if (!outfit) {
-      var now = new Date();
-      outfit = now.getMonth() === 11 ? "xmas" : "default";
-      holidays.forEach(function (h) {
-        if (h[0] === now.getFullYear() && h[1] === now.getMonth() + 1) outfit = "hanbok";
-      });
+    function outfitFor(date) {
+      var year = date.getFullYear(), month = date.getMonth() + 1;
+      if (holidays.some(function (h) { return h[0] === year && h[1] === month; })) return "hanbok";
+      return month === 12 ? "xmas" : "default";
     }
-    var xmas = outfit === "xmas";
-    root.classList.toggle("is-xmas", xmas);
+    var outfit = new URLSearchParams(location.search).get("mascot") || outfitFor(new Date());
+    root.classList.toggle("is-xmas", outfit === "xmas");
     root.classList.toggle("is-hanbok", outfit === "hanbok");
-    // Reduced motion (an OS or browser setting): the CSS stops every animation, and here the bubble keeps one line,
-    // the reels show the result at once and the eyes stay put. It is read each time, so a change of the setting applies right away.
-    var still = window.matchMedia("(prefers-reduced-motion: reduce)");
-    // the speech bubble takes turns saying hello and inviting a pull
-    var say = root.querySelector(".slot-say");
+
+    // ---------- scenery behind the machine ----------
+    // confetti that bursts out on a win
+    function confetti() {
+      var g = el("g", { "class": "slot-burst" });
+      var colors = ["#f8c94a", "#ef4d4b", "#35b28b", "#f8c94a", "#8dbdc4"];
+      for (var b = 0; b < 16; b++) {
+        var ang = (b / 16) * Math.PI * 2 + (b % 2) * 0.2, dist = 230 + (b % 3) * 45;
+        var piece = b % 2
+          ? el("circle", { cx: 256, cy: 330, r: 10 })
+          : el("path", { d: "M256 310L262 324L276 330L262 336L256 350L250 336L236 330L250 324Z" });
+        piece.setAttribute("fill", colors[b % colors.length]);
+        piece.setAttribute("stroke", "#1d1d1f");
+        piece.setAttribute("stroke-width", "3");
+        piece.style.setProperty("--dx", Math.round(Math.cos(ang) * dist) + "px");
+        piece.style.setProperty("--dy", Math.round(Math.sin(ang) * dist * 0.8) + "px");
+        piece.style.setProperty("--spin", (b % 4 - 1.5) * 120 + "deg");
+        g.appendChild(piece);
+      }
+      return g;
+    }
+    // Things that drift down. make(k, x) draws one of them at x, and each gets its own speed and a head start
+    // (the slot-snowfall animation in style.css reads --fall and --wait).
+    function falling(cls, count, fastest, make) {
+      var g = el("g", { "class": cls });
+      for (var k = 0; k < count; k++) {
+        var item = make(k, 10 + Math.round(Math.random() * 492));
+        item.style.setProperty("--fall", (fastest + Math.random() * 5).toFixed(1) + "s");
+        item.style.setProperty("--wait", (-Math.random() * (fastest + 5)).toFixed(1) + "s");
+        g.appendChild(item);
+      }
+      return g;
+    }
+    putBehind(confetti());
+    if (outfit === "xmas") {
+      // snow, plus a few twinkling snowflakes
+      var snow = falling("xmas slot-snow", 18, 5, function (k, x) {
+        return el("circle", { cx: x, cy: -10, r: 3 + (k % 3) * 1.5 });
+      });
+      [[36, 44], [492, 150], [22, 300], [500, 300]].forEach(function (p, k) {
+        var flake = el("path", {
+          "class": "slot-flake",
+          d: "M" + p[0] + " " + (p[1] - 10) + "v20M" + (p[0] - 8.7) + " " + (p[1] - 5) + "l17.4 10M" + (p[0] - 8.7) + " " + (p[1] + 5) + "l17.4 -10"
+        });
+        flake.style.animationDelay = k * 0.7 + "s";
+        snow.appendChild(flake);
+      });
+      putBehind(snow);
+    }
+    if (outfit === "hanbok") {
+      // flower petals, in two shapes
+      putBehind(falling("hanbok slot-petals", 14, 6, function (k, x) {
+        return el("path", { d: k % 2 ? "M" + x + " -18c6 2 8 9 0 15c-8-6-6-13 0-15z" : "M" + x + " -14c7-3 13 1 12 7c-6 3-12 1-12-7z" });
+      }));
+    }
+
+    // ---------- speech bubble ----------
+    // it takes turns saying hello and inviting a pull
     var lines = ["Welcome to DLI!", "Press the bandit machine!"], line = 0;
-    if (say) setInterval(function () {
+    function nextLine() {
       if (still.matches || root.classList.contains("is-spinning") || document.hidden) return;
       line = (line + 1) % lines.length;
       // the "!" gets its own span so it can sit a little apart from the last letter
@@ -272,69 +338,14 @@
       say.textContent = lines[line].replace(/!$/, "");
       say.appendChild(bang);
       say.classList.remove("is-swap");
-      void say.offsetWidth;
+      void say.offsetWidth; // restarts the pop animation
       say.classList.add("is-swap");
-    }, 2600);
-    var svg = root.querySelector("svg");
-    var NS = "http://www.w3.org/2000/svg";
+    }
+    if (say) setInterval(nextLine, 2600);
 
-    // confetti that bursts out from behind the machine on a win
-    var burst = document.createElementNS(NS, "g");
-    burst.setAttribute("class", "slot-burst");
-    var colors = ["#f8c94a", "#ef4d4b", "#35b28b", "#f8c94a", "#8dbdc4"];
-    for (var b = 0; b < 16; b++) {
-      var ang = (b / 16) * Math.PI * 2 + (b % 2) * 0.2, dist = 230 + (b % 3) * 45;
-      var el = document.createElementNS(NS, b % 2 ? "circle" : "path");
-      if (b % 2) { el.setAttribute("cx", 256); el.setAttribute("cy", 330); el.setAttribute("r", 10); }
-      else el.setAttribute("d", "M256 310L262 324L276 330L262 336L256 350L250 336L236 330L250 324Z");
-      el.setAttribute("fill", colors[b % colors.length]);
-      el.setAttribute("stroke", "#1d1d1f");
-      el.setAttribute("stroke-width", "3");
-      el.style.setProperty("--dx", Math.round(Math.cos(ang) * dist) + "px");
-      el.style.setProperty("--dy", Math.round(Math.sin(ang) * dist * 0.8) + "px");
-      el.style.setProperty("--spin", (b % 4 - 1.5) * 120 + "deg");
-      burst.appendChild(el);
-    }
-    svg.insertBefore(burst, svg.querySelector("defs").nextSibling); // behind the machine, so it bursts out from it
-
-    // xmas: snow drifting down behind the machine, plus a few twinkling snowflakes
-    if (xmas) {
-    var snow = document.createElementNS(NS, "g");
-    snow.setAttribute("class", "xmas slot-snow");
-    for (var f = 0; f < 18; f++) {
-      var c = document.createElementNS(NS, "circle");
-      c.setAttribute("cx", 10 + Math.round(Math.random() * 492));
-      c.setAttribute("cy", -10);
-      c.setAttribute("r", 3 + (f % 3) * 1.5);
-      c.style.setProperty("--fall", (5 + Math.random() * 5).toFixed(1) + "s");
-      c.style.setProperty("--wait", (-Math.random() * 10).toFixed(1) + "s");
-      snow.appendChild(c);
-    }
-    [[36, 44], [492, 150], [22, 300], [500, 300]].forEach(function (p, k) {
-      var flake = document.createElementNS(NS, "path");
-      flake.setAttribute("class", "slot-flake");
-      flake.setAttribute("d", "M" + p[0] + " " + (p[1] - 10) + "v20M" + (p[0] - 8.7) + " " + (p[1] - 5) + "l17.4 10M" + (p[0] - 8.7) + " " + (p[1] + 5) + "l17.4 -10");
-      flake.style.animationDelay = k * 0.7 + "s";
-      snow.appendChild(flake);
-    });
-    svg.insertBefore(snow, svg.querySelector("defs").nextSibling);
-    }
-
-    // hanbok: flower petals drifting down behind the machine
-    if (outfit === "hanbok") {
-      var petals = document.createElementNS(NS, "g");
-      petals.setAttribute("class", "hanbok slot-petals");
-      for (var q = 0; q < 14; q++) {
-        var x = 10 + Math.round(Math.random() * 492), petal = document.createElementNS(NS, "path");
-        petal.setAttribute("d", q % 2 ? "M" + x + " -18c6 2 8 9 0 15c-8-6-6-13 0-15z" : "M" + x + " -14c7-3 13 1 12 7c-6 3-12 1-12-7z");
-        petal.style.setProperty("--fall", (6 + Math.random() * 5).toFixed(1) + "s");
-        petal.style.setProperty("--wait", (-Math.random() * 11).toFixed(1) + "s");
-        petals.appendChild(petal);
-      }
-      svg.insertBefore(petals, svg.querySelector("defs").nextSibling);
-    }
+    // ---------- reels ----------
     var strips = Array.prototype.slice.call(root.querySelectorAll(".slot-strip"));
-    var xs = [158.7, 256, 353.3], H = 136, Y = 330;
+    var xs = [158.7, 256, 353.3], H = 136, Y = 330; // the x of each reel, the height of one row, the y of the row on show
     var shown = ["L", "L", "M"];
     var tokens = ["D", "L", "I", "M", "K", "N", "U", "λ", "?", "#", "{}", "def", "the", "<s>", "</s>", "▁a", "if"];
     var outcomes = [
@@ -345,7 +356,6 @@
     ];
     var pulls = 0, busy = false, idleTimer = null;
 
-    function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
     function draw() {
       // the first pulls show the lab's name, then the university, then LLM. After that it is random.
       if (pulls < 3) return outcomes[pulls];
@@ -358,18 +368,18 @@
       miss[slot] = pick(tokens.filter(function (t) { return t !== "D" && t !== "L" && t !== "I"; }));
       return { reels: miss, win: false };
     }
+    // puts a column of tokens on reel i, the first one on show
     function fill(strip, i, list) {
       strip.textContent = "";
       list.forEach(function (t, k) {
-        var el = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        el.setAttribute("x", xs[i]);
-        el.setAttribute("y", Y + k * H);
-        if (t.length > 2) el.setAttribute("class", "is-long");
-        else if (t.length > 1) el.setAttribute("class", "is-mid");
-        el.textContent = t;
-        strip.appendChild(el);
+        var text = el("text", { x: xs[i], y: Y + k * H });
+        if (t.length > 2) text.setAttribute("class", "is-long");
+        else if (t.length > 1) text.setAttribute("class", "is-mid");
+        text.textContent = t;
+        strip.appendChild(text);
       });
     }
+    // rolls reel i through random tokens and stops on the target
     function spin(i, target, ms) {
       var strip = strips[i];
       var list = [shown[i]];
@@ -385,36 +395,7 @@
       );
       return a.finished.then(function () { done(); a.cancel(); });
     }
-
-    // The eyes follow the mouse pointer. Each pupil moves inside its eye toward the pointer.
-    var eyes = [
-      { pupil: root.querySelectorAll(".slot-pupil")[0], cx: 218, cy: 182, bx: 226, by: 187 },
-      { pupil: root.querySelectorAll(".slot-pupil")[1], cx: 294, cy: 182, bx: 302, by: 187 }
-    ];
-    var pt = svg.createSVGPoint(), pending = null;
-    function look(clientX, clientY) {
-      var m = svg.getScreenCTM();
-      if (!m) return;
-      pt.x = clientX; pt.y = clientY;
-      var p = pt.matrixTransform(m.inverse());
-      eyes.forEach(function (e) {
-        var dx = p.x - e.cx, dy = p.y - e.cy, d = Math.sqrt(dx * dx + dy * dy) || 1;
-        var k = Math.min(1, d / 160) / d; // full reach once the pointer is a little away from the eye
-        var tx = e.cx + dx * k * 12 - e.bx, ty = e.cy + dy * k * 13 - e.by;
-        e.pupil.style.transform = "translate(" + tx.toFixed(1) + "px, " + ty.toFixed(1) + "px)";
-      });
-    }
-    window.addEventListener("pointermove", function (ev) {
-      if (ev.pointerType === "touch") return;
-      if (still.matches) { if (eyes[0].pupil.style.transform) eyes.forEach(function (e) { e.pupil.style.transform = ""; }); return; }
-      var x = ev.clientX, y = ev.clientY;
-      if (!pending) pending = requestAnimationFrame(function () { pending = null; look(x, y); });
-    }, { passive: true });
-    document.documentElement.addEventListener("mouseleave", function () {
-      eyes.forEach(function (e) { e.pupil.style.transform = ""; });
-    });
-
-    button.addEventListener("click", function () {
+    function pull() {
       if (busy) return;
       busy = true;
       var o = draw();
@@ -435,6 +416,36 @@
         // after the celebration, go back to the idle look: brows down, welcome bubble back
         idleTimer = setTimeout(function () { root.classList.remove("is-win", "is-bam"); }, 1800);
       });
-    });
+    }
+    button.addEventListener("click", pull);
+
+    // ---------- eyes ----------
+    // They follow the mouse pointer. Each pupil moves inside its eye toward the pointer.
+    var pupils = root.querySelectorAll(".slot-pupil");
+    var eyes = [
+      { pupil: pupils[0], cx: 218, cy: 182, bx: 226, by: 187 }, // c: the eye's center, b: where the pupil is drawn
+      { pupil: pupils[1], cx: 294, cy: 182, bx: 302, by: 187 }
+    ];
+    var pt = svg.createSVGPoint(), pending = null;
+    function look(clientX, clientY) {
+      var m = svg.getScreenCTM();
+      if (!m) return;
+      pt.x = clientX; pt.y = clientY;
+      var p = pt.matrixTransform(m.inverse());
+      eyes.forEach(function (e) {
+        var dx = p.x - e.cx, dy = p.y - e.cy, d = Math.sqrt(dx * dx + dy * dy) || 1;
+        var k = Math.min(1, d / 160) / d; // full reach once the pointer is a little away from the eye
+        var tx = e.cx + dx * k * 12 - e.bx, ty = e.cy + dy * k * 13 - e.by;
+        e.pupil.style.transform = "translate(" + tx.toFixed(1) + "px, " + ty.toFixed(1) + "px)";
+      });
+    }
+    function lookAhead() { eyes.forEach(function (e) { e.pupil.style.transform = ""; }); }
+    window.addEventListener("pointermove", function (ev) {
+      if (ev.pointerType === "touch") return;
+      if (still.matches) { if (pupils[0].style.transform) lookAhead(); return; }
+      var x = ev.clientX, y = ev.clientY;
+      if (!pending) pending = requestAnimationFrame(function () { pending = null; look(x, y); });
+    }, { passive: true });
+    document.documentElement.addEventListener("mouseleave", lookAhead);
   })();
 </script>

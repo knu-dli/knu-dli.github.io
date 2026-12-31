@@ -76,9 +76,11 @@
     // After switching from far down the page (e.g. a "Next" link), go back to the start of the panel.
     function bringTabsIntoView(i) {
       var header = document.querySelector(".site-header");
-      // sticky header + sticky tab bar. On short viewports the header does not stick (see style.css), so it takes no room.
+      // What covers the top of the viewport (see style.css): the sticky header, except on short viewports where it scrolls away,
+      // and the sticky tab bar, except on wide screens where the tabs are a rail beside the panel.
       var sticks = header && getComputedStyle(header).position === "sticky";
-      var offset = (sticks ? header.offsetHeight : 0) + nav.offsetHeight + 16;
+      var rail = getComputedStyle(nav).flexDirection === "column";
+      var offset = (sticks ? header.offsetHeight : 0) + (rail ? 24 : nav.offsetHeight + 16); // 24: level with the rail's own sticky gap
       var top = panels[i].getBoundingClientRect().top;
       if (top < offset || top > window.innerHeight * 0.6) {
         window.scrollTo({ top: window.scrollY + top - offset });
@@ -105,7 +107,7 @@
         bringTabsIntoView(i);
       });
       a.addEventListener("keydown", function (e) {
-        var k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        var k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; // the tabs are a bar or, on wide screens, a rail
         if (k) { e.preventDefault(); var j = (i + k + tabs.length) % tabs.length; history.replaceState(null, "", tabs[j].hash); show(j, true); }
       });
     });

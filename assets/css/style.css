@@ -21,7 +21,8 @@
   --radius: 12px;
   --maxw: 1440px;
   --measure: 680px; /* one line length for all running text, so lines break at the same width everywhere */
-  --sticky-top: 92px; /* the room the sticky header takes at the top of the viewport (0 where it does not stick) */
+  --header-h: 92px;
+  --sticky-top: var(--header-h); /* the room the sticky header takes at the top of the viewport (0 where it does not stick) */
   --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   color-scheme: light;
 }
@@ -49,7 +50,9 @@ img { max-width: 100%; display: block; }
 /* line breaking: headings and titles get balanced lines; running text avoids a lone last word */
 h1, h2, h3, .eyebrow, .lead, .notice-title, .pub-title, .project-feature h3, .project-ko { text-wrap: balance; }
 p, li, dd, figcaption, td { text-wrap: pretty; }
-.lead, .notice-body > p, .news-list p, .nt-body p, .prose p, .prose li, .pub-body > p, .project p, .project-feature p { max-width: var(--measure); }
+.lead, .notice-body > p, .prose p, .prose li, .project p, .project-feature p { max-width: var(--measure); }
+/* rows of a list (news, publications) are not running text: they use the full row, so a wide screen is not left half empty */
+.prose .pub, .prose .pub-body > p, .prose .news-timeline li, .prose .nt-body p, .prose .news-list li, .prose .news-list p { max-width: none; }
 .container { max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(24px, 4vw, 56px); }
 @media (max-width: 640px) { .container { padding: 0 16px; } }
 .skip-link { position: absolute; left: -9999px; }
@@ -68,7 +71,7 @@ p, li, dd, figcaption, td { text-wrap: pretty; }
   .site-header { position: static; }
 }
 @media (prefers-reduced-transparency: reduce) { .site-header { background: var(--bg); backdrop-filter: none; } }
-.header-inner { display: flex; align-items: center; gap: 8px; height: 92px; }
+.header-inner { display: flex; align-items: center; gap: 8px; height: var(--header-h); }
 .brand { display: flex; align-items: center; gap: 14px; margin-right: auto; color: var(--text); }
 .brand:hover { text-decoration: none; }
 .brand-mark { width: 88px; height: auto; flex-shrink: 0; }
@@ -96,9 +99,9 @@ p, li, dd, figcaption, td { text-wrap: pretty; }
   .nav-toggle { display: block; position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
   .nav-toggle:focus-visible + .nav-toggle-label { outline: 2px solid var(--accent); outline-offset: 2px; }
   .site-nav {
-    display: none; position: absolute; top: 92px; left: 0; right: 0;
+    display: none; position: absolute; top: var(--header-h); left: 0; right: 0;
     flex-direction: column; padding: 8px 16px 16px; background: var(--bg); border-bottom: 1px solid var(--border);
-    max-height: calc(100vh - 92px); max-height: calc(100dvh - 92px); overflow-y: auto; /* an open menu taller than the screen scrolls */
+    max-height: calc(100vh - var(--header-h)); max-height: calc(100dvh - var(--header-h)); overflow-y: auto; /* an open menu taller than the screen scrolls */
   }
   .nav-toggle:checked ~ .site-nav { display: flex; }
   /* Windows high contrast drops background colors, which is what draws the three bars */
@@ -128,6 +131,7 @@ p, li, dd, figcaption, td { text-wrap: pretty; }
 .slot-machine {
   display: block; width: 100%; max-width: 460px; padding: 0; border: 0; background: none; cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  position: relative; container-type: inline-size; /* the speech bubble is placed and sized from the machine (cqi) */
 }
 .slot-machine svg {
   display: block; width: 100%; height: auto; overflow: visible;
@@ -145,7 +149,6 @@ p, li, dd, figcaption, td { text-wrap: pretty; }
   font-family: "Fredoka Bubble"; font-style: normal; font-weight: 600; font-display: swap;
   src: url("../fonts/fredoka-bubble.woff2") format("woff2");
 }
-.slot-machine { position: relative; container-type: inline-size; }
 /* sits where the small bubble is (top right, above the hat), one line */
 .slot-say {
   position: absolute; top: -5%; right: -3%; padding: 2cqi 4.2cqi 2.2cqi; border: 0.65cqi solid #2b211d; border-radius: 999px;
@@ -207,17 +210,6 @@ p, li, dd, figcaption, td { text-wrap: pretty; }
 .hero-slot.is-win .slot-coin { animation: slot-hop 0.5s ease-out 2; }
 .hero-slot.is-win .slot-coin:nth-child(4) { animation-delay: 0.08s; }
 .hero-slot.is-win .slot-coin:nth-child(5) { animation-delay: 0.16s; }
-@keyframes slot-land { 0% { transform: translateY(-10px); } 60% { transform: translateY(3px); } 100% { transform: none; } }
-@keyframes slot-bam { 0% { transform: none; } 30% { transform: scale(1.07, 0.95); } 60% { transform: scale(0.97, 1.04); } 100% { transform: none; } }
-@keyframes slot-pop { 0% { transform: none; } 35% { transform: scale(1.35); } 100% { transform: none; } }
-@keyframes slot-burst {
-  0% { opacity: 1; transform: translate(0, 0) scale(0.6) rotate(0deg); }
-  70% { opacity: 1; }
-  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.3) rotate(var(--spin)); }
-}
-@keyframes slot-ping { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.6); } }
-@keyframes slot-tug-knob { 0%, 70%, 100% { transform: none; } 78% { transform: translateY(26px); } 86% { transform: translateY(-4px); } 92% { transform: none; } }
-@keyframes slot-tug-stick { 0%, 70%, 100% { transform: none; } 78% { transform: scaleY(0.65); } 86% { transform: scaleY(1.05); } 92% { transform: none; } }
 /* outfits in hero-slot.html: the graduation cap all year, the santa hat and xmas decorations in December (.is-xmas),
    the gat and a lucky pouch around Seollal and Chuseok (.is-hanbok) */
 .hero-slot:not(.is-xmas) .xmas, .hero-slot:not(.is-xmas) .slot-hat,
@@ -231,14 +223,26 @@ p, li, dd, figcaption, td { text-wrap: pretty; }
 .slot-cloud:nth-of-type(3) { animation-delay: -3s; }
 .slot-norigae { transform-box: view-box; transform-origin: 93px 286px; animation: slot-norigae 3.8s ease-in-out infinite; }
 .hero-slot.is-bam .slot-norigae { animation: slot-norigae 0.5s ease-in-out 3; }
-@keyframes slot-float { 0%, 100% { transform: none; } 50% { transform: translateY(-7px); } }
-@keyframes slot-norigae { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-3deg); } }
-@keyframes slot-tassel { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(-5deg); } }
 .slot-snow circle { fill: #dbe5f4; animation: slot-snowfall var(--fall) linear var(--wait) infinite; }
 .slot-flake { fill: none; stroke: #b9cbe6; stroke-width: 3.5; stroke-linecap: round; transform-box: fill-box; transform-origin: center; animation: slot-twinkle 3s ease-in-out infinite; }
 .hero-slot .slot-bulb { animation: slot-bulb 1.6s steps(1) infinite; }
 .hero-slot .slot-bulb:nth-of-type(even) { animation-delay: 0.8s; }
 .hero-slot.is-spinning .slot-bulb { animation-duration: 0.4s; }
+/* keyframes of the mascot */
+@keyframes slot-land { 0% { transform: translateY(-10px); } 60% { transform: translateY(3px); } 100% { transform: none; } }
+@keyframes slot-bam { 0% { transform: none; } 30% { transform: scale(1.07, 0.95); } 60% { transform: scale(0.97, 1.04); } 100% { transform: none; } }
+@keyframes slot-pop { 0% { transform: none; } 35% { transform: scale(1.35); } 100% { transform: none; } }
+@keyframes slot-burst {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.6) rotate(0deg); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.3) rotate(var(--spin)); }
+}
+@keyframes slot-ping { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.6); } }
+@keyframes slot-tug-knob { 0%, 70%, 100% { transform: none; } 78% { transform: translateY(26px); } 86% { transform: translateY(-4px); } 92% { transform: none; } }
+@keyframes slot-tug-stick { 0%, 70%, 100% { transform: none; } 78% { transform: scaleY(0.65); } 86% { transform: scaleY(1.05); } 92% { transform: none; } }
+@keyframes slot-float { 0%, 100% { transform: none; } 50% { transform: translateY(-7px); } }
+@keyframes slot-norigae { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-3deg); } }
+@keyframes slot-tassel { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(-5deg); } }
 @keyframes slot-snowfall { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 50% { transform: translate(12px, 260px); } 90% { opacity: 1; } 100% { transform: translate(-6px, 520px); opacity: 0; } }
 @keyframes slot-twinkle { 0%, 100% { transform: rotate(0) scale(1); opacity: 1; } 50% { transform: rotate(30deg) scale(0.8); opacity: 0.6; } }
 @keyframes slot-bulb { 0% { opacity: 1; } 50% { opacity: 0.35; } }
@@ -439,6 +443,21 @@ html:has(.is-tabbed) { scroll-padding-top: calc(var(--sticky-top) + 82px); }
 .tab-panel[hidden] { display: none; }
 @keyframes tab-in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .tab-panel { animation: none; } }
+/* wide screens: the tabs move to a rail on the left and the panel sits beside it, so the page is not half empty.
+   tabs-script.html checks the rail by its flex-direction when it works out how far to scroll. */
+@media (min-width: 1100px) {
+  html:has(.is-tabbed) { scroll-padding-top: calc(var(--sticky-top) + 20px); }
+  .page .prose.is-tabbed { display: grid; grid-template-columns: 300px minmax(0, 780px); column-gap: 72px; align-items: start; margin-top: 40px; }
+  .page-tabs {
+    top: calc(var(--sticky-top) + 24px); flex-direction: column; gap: 0; margin: 0;
+    border-bottom: 0; border-left: 1px solid var(--border); overflow: visible;
+  }
+  .page-tabs a { margin: 0 0 0 -1px; padding: 12px 0 12px 18px; border-bottom: 0; border-left: 2px solid transparent; white-space: normal; }
+  .page-tabs a[aria-selected="true"] { border-left-color: var(--accent); }
+  /* the divider before the last tab lies flat here */
+  .page-tabs a:last-child:not(:first-child) { margin: 25px 0 0 -1px; }
+  .page-tabs a:last-child:not(:first-child)::before { left: 18px; right: 0; top: -13px; bottom: auto; width: auto; height: 1px; }
+}
 .tab-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
 .tab-pager a { display: grid; gap: 2px; padding: 14px 18px; border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); }
 .tab-pager a:hover { border-color: var(--accent); text-decoration: none; }
@@ -568,9 +587,8 @@ html:has(.is-tabbed) { scroll-padding-top: calc(var(--sticky-top) + 82px); }
 /* one shared grid across all years (subgrid) so every entry's link lines up in one right-hand column */
 .news-years { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; column-gap: 16px; min-width: 0; }
 .news-year, .news-timeline, .news-timeline li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
-.news-year h2 { grid-column: 1 / -1; }
 .news-year + .news-year { margin-top: 40px; }
-.news-year h2 { margin: 0 0 12px; padding-bottom: 14px; border-bottom: 2px solid var(--text); }
+.news-year h2 { grid-column: 1 / -1; margin: 0 0 12px; padding-bottom: 14px; border-bottom: 2px solid var(--text); }
 .news-year h2 .count, .toc-count { font-size: 13px; font-weight: 600; color: var(--text-faint); margin-left: 4px; }
 .news-timeline { position: relative; list-style: none; margin: 0; padding: 0; }
 .news-timeline::before {
@@ -583,7 +601,8 @@ html:has(.is-tabbed) { scroll-padding-top: calc(var(--sticky-top) + 82px); }
   display: grid; place-items: center; font-size: 20px; line-height: 1; color: var(--accent);
   background: var(--surface); border: 2px solid var(--border);
 }
-.nt-body { padding-top: 2px; min-width: 0; }
+/* the padding is the hover highlight's room; the negative margin keeps the text where it was */
+.nt-body { min-width: 0; border-radius: 10px; margin: -6px 0 -6px -8px; padding: 8px 10px 8px 8px; }
 .nt-body time { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
 .nt-body p { margin: 0; color: var(--text-muted); }
 .nt-body em { color: var(--text); font-style: normal; font-weight: 600; }
@@ -730,7 +749,7 @@ html:has(.is-tabbed) { scroll-padding-top: calc(var(--sticky-top) + 82px); }
 .pub:hover { background: var(--bg-soft); }
 .pub:target { background: var(--accent-soft); }
 .nt-dot { transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease; }
-.nt-body { border-radius: 10px; margin: -6px 0 -6px -8px; padding: 8px 10px 8px 8px; transition: background-color 180ms ease, transform 180ms ease; }
+.nt-body { transition: background-color 180ms ease, transform 180ms ease; }
 .news-timeline li:hover .nt-dot {
   transform: scale(1.12); border-color: var(--accent);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent);
