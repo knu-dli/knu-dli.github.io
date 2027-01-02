@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Same mark as logo.svg on a square. The outline turns white on dark browser tabs. -->
+  <style>g{stroke:#1a1918}@media (prefers-color-scheme:dark){g{stroke:#f4f2ee}}</style>
+  <g fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 20Q32 11.5 61 20V44Q32 52.5 3 44z"/>
+    <path d="M22.33 16.22V47.78M41.67 16.22V47.78"/>
+    <path d="M9.17 26v12h1a6 6 0 0 0 0-12z" stroke="#b8292f"/>
+    <path d="M29 26v12h6M51.33 26v12" stroke="#b8292f"/>
+  </g>
+</svg>

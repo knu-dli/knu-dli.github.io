@@ -2,30 +2,29 @@
 layout: default
 title: Home
 ---
-<section class="hero{% if site.hero_image %} hero-split{% endif %}">
+<section class="hero hero-split">
   <div class="hero-text">
-    <p class="eyebrow">Kyungpook National University · School of CSE</p>
-    <h1>Data &amp; Language<br>Intelligence Lab</h1>
-    <p class="lead">We build generative language models that reason over code, use tools, and work as reliable coding agents — and we study what makes LLMs behave the way they do.</p>
+    <p class="eyebrow hero-univ"><img src="{{ '/assets/img/knu-emblem.png' | relative_url }}" alt="" width="44" height="43">Kyungpook National University</p>
+    <h1 aria-label="Data &amp; Language Intelligence Lab"><span class="dli">D</span>ata &amp; <span class="dli">L</span>anguage<br><span class="dli">I</span>ntelligence Lab</h1>
+    <p class="lead"><span class="lead-line">We build generative language models that reason over code, use tools, and work as reliable coding agents.</span> <span class="lead-line">We also study what makes LLMs behave the way they do.</span></p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="{{ '/join/' | relative_url }}">Join the lab</a>
-      <a class="btn" href="{{ '/publications/' | relative_url }}">Publications</a>
+      <a class="btn btn-primary btn-lg" href="{{ '/join/' | relative_url }}">Join the lab<span class="btn-arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-lg" href="{{ '/publications/' | relative_url }}">Publications</a>
     </div>
   </div>
-  {% if site.hero_image %}
-  <figure class="hero-visual">
-    <img src="{{ site.hero_image | relative_url }}" alt="{{ site.hero_image_alt }}" width="1200" height="688" fetchpriority="high">
-  </figure>
-  {% endif %}
+  {% include hero-slot.html %}
 </section>
 
-<aside class="notice" aria-label="Recruiting">
-  <p class="notice-title">🎓 We are recruiting undergraduate research students</p>
-  <p>We are looking for highly motivated students (third year or above) planning to pursue graduate studies, especially those interested in generative language models, NLP, or machine learning.</p>
-  <p class="notice-links">
-    <a href="{{ '/join/' | relative_url }}">Requirements &amp; how to apply →</a>
-    <a href="{{ '/join/#apply-other' | relative_url }}">Other universities &amp; international applicants →</a>
-  </p>
+<aside class="notice" aria-labelledby="notice-title">
+  <p class="notice-label"><span>Recruiting!</span></p>
+  <div class="notice-body">
+    <p class="notice-title" id="notice-title">We are recruiting undergraduate research students</p>
+    <p>We are looking for highly motivated students (third year or above) planning to pursue graduate studies, especially those interested in generative language models, NLP, or machine learning.</p>
+    <p class="notice-links">
+      <a href="{{ '/join/' | relative_url }}">Requirements &amp; how to apply</a>
+      <a href="{{ '/join/#apply-other' | relative_url }}">Other universities &amp; international applicants</a>
+    </p>
+  </div>
 </aside>
 
 <section class="section">
@@ -41,9 +40,9 @@ title: Home
   <h2>Research</h2>
   <div class="cards">
     <article class="card">
-      <span class="card-icon" aria-hidden="true">🤖</span>
+      <span class="card-icon">{% include icon.html name="code" %}</span>
       <h3>Language models as coding agents</h3>
-      <p>Methods that let language models reason over code, interact with external tools, and use structured context to solve complex programming tasks — improving the reliability, controllability, and practical usefulness of code-generating agents in real development settings.</p>
+      <p>Methods that let language models reason over code, interact with external tools, and use structured context to solve complex programming tasks, improving the reliability, controllability, and practical usefulness of code-generating agents in real development settings.</p>
       <ul class="tags">
         <li>Prompt &amp; context design</li>
         <li>Tool-augmented generation</li>
@@ -52,7 +51,7 @@ title: Home
       </ul>
     </article>
     <article class="card">
-      <span class="card-icon" aria-hidden="true">🧠</span>
+      <span class="card-icon">{% include icon.html name="brain" %}</span>
       <h3>General LLM research</h3>
       <p>LLM-based methods and analyses that explain how language models behave, and that strengthen their capabilities through both training and inference-time techniques.</p>
       <ul class="tags">

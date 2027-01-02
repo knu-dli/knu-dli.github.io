@@ -1,5 +1,5 @@
 # Lab members' names (from _data/members.yml) are highlighted automatically.
-# award: optional; shown as a highlighted line with 🏆 (may contain HTML)
+# award: optional; shown as a highlighted line with an award icon (may contain HTML)
 # links: paper (official publisher / ACL Anthology page), arxiv, code, project — shown as buttons in that order
 # presented: optional list of non-archival venues (e.g. workshops), each shown as-is on its own line
 # slug: optional anchor id (default: slugified title), so news can link to /publications/#<slug>

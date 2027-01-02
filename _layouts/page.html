@@ -7,7 +7,14 @@ layout: default
     <h1>{{ page.title }}</h1>
     {% if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
   </header>
-  {% if page.toc %}
+  {% if page.toc and page.tabs %}
+  {% comment %}Tabs mode: each toc section becomes a tab panel (see tabs-script.html). Without JS the page reads top to bottom.{% endcomment %}
+  <div class="prose" data-tabs>
+    {{ content }}
+  </div>
+  <nav class="page-tabs" aria-label="Sections" hidden>{% for t in page.toc %}<a href="#{{ t.id }}"><span class="tab-title">{{ t.title }}</span>{% if t.note %}<span class="tab-note">{{ t.note }}</span>{% endif %}</a>{% endfor %}</nav>
+  {% include tabs-script.html %}
+  {% elsif page.toc %}
   <div class="page-with-toc">
     <div class="prose">
       {{ content }}

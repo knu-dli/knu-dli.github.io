@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 64 38">
+  <!-- Lab mark: the slot machine's reel window, landed on D L I. Line art in one weight, with the letters in KNU red.
+       The viewBox is cropped to the drawing for the header. favicon.svg is the same mark on a square,
+       drawn a little heavier so it holds up at tab size. -->
+  <g fill="none" stroke="#1a1918" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 20Q32 11.5 61 20V44Q32 52.5 3 44z"/>
+    <path d="M22.33 16.22V47.78M41.67 16.22V47.78"/>
+    <path d="M9.17 26v12h1a6 6 0 0 0 0-12z" stroke="#b8292f"/>
+    <path d="M29 26v12h6M51.33 26v12" stroke="#b8292f"/>
+  </g>
+</svg>

@@ -15,4 +15,4 @@ files:
 With the arrival of generative language models, it can seem as if any natural language processing application can be solved simply by asking.
 Yet these models have so far been validated under evaluation frameworks for natural language generation that are still immature.
 This talk introduces recent efforts to evaluate the performance of generative language models following their rapid progress.
-In particular, it covers how to evaluate them on two major application areas — Korean dialogue and code generation — and briefly discusses the current limitations of generative language models.
+In particular, it covers how to evaluate them on two major application areas, Korean dialogue and code generation, and briefly discusses the current limitations of generative language models.
